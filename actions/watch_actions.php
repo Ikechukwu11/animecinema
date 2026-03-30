@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Handle postMessage sync events natively resolving iframe timestamps back to user schema.
+ */
+function watch_action_sync_progress(array &$state)
+{
+    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    $user = auth_user('user');
+    if (!$user) {
+        $state['error'] = 'Not logged in.';
+        return;
+    }
+
+    $animeId = (int)($state['anime_id'] ?? 0);
+    $episode = (int)($state['episode'] ?? 1);
+    $progress = (int)($state['progress'] ?? 0);
+    $timestamp = (int)($state['timestamp'] ?? 0);
+
+    if (!$animeId) return;
+
+    // Evaluate if record already exists safely avoiding constraints
+    $existing = db_query("SELECT id FROM watch_history WHERE user_id = ? AND anime_id = ? AND episode = ?", [$user['id'], $animeId, $episode])->fetchColumn();
+
+    if ($existing) {
+        db_query("UPDATE watch_history SET progress = ?, timestamp = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [$progress, $timestamp, $existing]);
+    } else {
+        model_create('watch_history', [
+            'user_id' => $user['id'],
+            'anime_id' => $animeId,
+            'title' => $state['anime_title'] ?? 'Unknown',
+            'cover_image' => $state['anime_cover'] ?? '',
+            'episode' => $episode,
+            'progress' => $progress,
+            'timestamp' => $timestamp
+        ]);
+    }
+    $state['success'] = true;
+}
+
+/**
+ * Get user's watch history, optionally for a single anime.
+ *
+ * @param int $userId
+ * @param int|null $animeId Optional anime ID to filter by a specific anime
+ * @param int $limit Number of results to return (default 10)
+ * @return array
+ */
+function watch_get_history(int $userId, ?int $animeId = null, int $limit = 10): array
+{
+    $params = [$userId];
+
+    $animeFilter = '';
+    if ($animeId !== null) {
+        $animeFilter = ' AND w.anime_id = ?';
+        $params[] = $animeId;
+    }
+
+    $sql = "
+        SELECT *
+        FROM watch_history w
+        WHERE w.user_id = ? 
+        $animeFilter
+        AND w.updated_at = (
+            SELECT MAX(updated_at)
+            FROM watch_history
+            WHERE anime_id = w.anime_id
+            AND user_id = ?
+        )
+        ORDER BY w.updated_at DESC
+        LIMIT $limit
+    ";
+
+    // Add userId again for the subquery
+    $params[] = $userId;
+
+    return db_query($sql, $params)->fetchAll();
+}
+
+function watch_get_episode_timestamp(int $userId, int $animeId, int $episode): int
+{
+    $ts = db_query("SELECT timestamp FROM watch_history WHERE user_id = ? AND anime_id = ? AND episode = ?", [$userId, $animeId, $episode])->fetchColumn();
+    return (int)$ts;
+}
+
+/**
+ * Remove an individual entry from the user's watch history.
+ */
+function watch_action_remove_entry(array &$state)
+{
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    
+    $user = auth_user('user');
+    if (!$user) {
+        $state['error'] = 'Not logged in.';
+        return;
+    }
+    
+    $animeId = (int)($state['anime_id'] ?? 0);
+    if (!$animeId) {
+        $state['error'] = 'Missing anime ID.';
+        return;
+    }
+    
+    db_query("DELETE FROM watch_history WHERE user_id = ? AND anime_id = ?", [$user['id'], $animeId]);
+    $state['success'] = true;
+}
+
+
+/**
+ * Clear the entire watch history for a user.
+ */
+function watch_action_clear_all_history(array &$state)
+{
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    $user = auth_user('user');
+    if (!$user) { $state['error'] = 'Not logged in.'; return; }
+
+    db_query("DELETE FROM watch_history WHERE user_id = ?", [$user['id']]);
+    $state['success'] = true;
+}

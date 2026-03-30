@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether Cinema - Title Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error-container": "#ffb2b9",
+            "outline-variant": "#484847",
+            "outline": "#767575",
+            "on-surface": "#ffffff",
+            "tertiary-dim": "#f47786",
+            "surface-container": "#1a1a1a",
+            "surface": "#0e0e0e",
+            "surface-tint": "#cc97ff",
+            "secondary-container": "#6a2785",
+            "error": "#ff6e84",
+            "primary": "#cc97ff",
+            "primary-fixed": "#c284ff",
+            "on-primary-fixed": "#000000",
+            "on-primary-fixed-variant": "#430076",
+            "tertiary-fixed-dim": "#fa7c8b",
+            "secondary-fixed": "#f1c1ff",
+            "on-error": "#490013",
+            "on-secondary-fixed-variant": "#753290",
+            "primary-fixed-dim": "#b971ff",
+            "surface-container-highest": "#262626",
+            "secondary-fixed-dim": "#ebaeff",
+            "on-background": "#ffffff",
+            "surface-bright": "#2c2c2c",
+            "on-secondary-container": "#f1bfff",
+            "on-tertiary-fixed": "#39000d",
+            "surface-container-high": "#20201f",
+            "surface-container-lowest": "#000000",
+            "error-container": "#a70138",
+            "tertiary-fixed": "#ff909c",
+            "on-tertiary-fixed-variant": "#711227",
+            "primary-container": "#c284ff",
+            "tertiary": "#ff95a0",
+            "surface-container-low": "#131313",
+            "tertiary-container": "#fe7e8e",
+            "secondary-dim": "#d28aed",
+            "inverse-surface": "#fcf9f8",
+            "surface-dim": "#0e0e0e",
+            "on-tertiary": "#680921",
+            "secondary": "#e197fc",
+            "on-secondary": "#530b6f",
+            "inverse-on-surface": "#565555",
+            "on-secondary-fixed": "#550e71",
+            "on-tertiary-container": "#570018",
+            "on-primary": "#47007c",
+            "surface-variant": "#262626",
+            "background": "#0e0e0e",
+            "primary-dim": "#9c48ea",
+            "on-surface-variant": "#adaaaa",
+            "on-primary-container": "#360061",
+            "error-dim": "#d73357",
+            "inverse-primary": "#842cd3"
+          },
+          fontFamily: {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- Navigation Shell (TopAppBar) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 w-full bg-[#0e0e0e]/80 backdrop-blur-xl font-['Plus_Jakarta_Sans'] tracking-tight no-border bg-gradient-to-b from-[#0e0e0e] to-transparent">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-[#cc97ff] to-[#9c48ea]">Aether Cinema</span>
+<div class="hidden md:flex gap-8">
+<a class="text-[#adaaaa] hover:text-[#cc97ff] transition-colors" href="#">Movies</a>
+<a class="text-[#cc97ff] font-semibold border-b-2 border-[#cc97ff] pb-1" href="#">Anime</a>
+<a class="text-[#adaaaa] hover:text-[#cc97ff] transition-colors" href="#">TV Shows</a>
+<a class="text-[#adaaaa] hover:text-[#cc97ff] transition-colors" href="#">New</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#adaaaa] text-sm">search</span>
+</div>
+<input class="bg-surface-container-highest border-none rounded-full py-2 pl-12 pr-6 text-sm w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Search titles..." type="text"/>
+</div>
+<button class="hover:text-[#cc97ff] transition-all duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-[#cc97ff] transition-all duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden ring-2 ring-primary/20">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC60kRnvYeLpuiBTF8bXyZM62MGqU2_tDrB91tqakFzUFWK7Rfjrv7KU1phXd99WvP_oyiu-9LMO1t_ygu72YPhbszbRj4bu5NhMDmYRmW6SNg1Oh_ZbtTQ_BpQVycEtidNW6zQc7_ZvoVeYIfRC_HHcLIrHwymdFF1-_o-w4BU34weeaml7NSTqRmjXmXBd_c_ZvxsLQX2mRH_Ra7RGOtTx7MpMV0LtSeZMTB5KFJLHFigLIELB7q3zZPnTkCDpFvWGuM7koYm1Q"/>
+</div>
+</div>
+</nav>
+<main class="relative min-h-screen pb-32">
+<!-- Hero Backdrop Section -->
+<section class="relative h-[870px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/20 to-transparent z-10"></div>
+<img alt="Anime Background" class="w-full h-full object-cover transform scale-105" data-alt="Cinematic high-contrast anime style scenery of a futuristic Tokyo skyline at night with vibrant purple and neon pink lights, soft grain and volumetric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQWSAzZF8b44lW9XbF2ZA74_gp0g1E8lzF9xlifJ4o1rdeCabNAF16OHqKpb9__1w_6kHIBvfjTYZH1MsIBmtl2U2yhfLQfMqMfGvLmJULElwZDeBQ5FWNFvfK8GCivyX22P59YKYK6Ytlrmt9JE9IjH4p8hUT-6_l6yynFxqLOD69wd57OVwE3lykIyLvikxAuJ14dqSr9ap-sSWNW22Le6p0NgQ9kJYJKwTn_ffIkaD7Nyfa9m09X64xYOagtb6zjiq5m6ixjw"/>
+<!-- Title Overlay Content -->
+<div class="absolute bottom-0 left-0 w-full z-20 px-8 md:px-16 pb-20">
+<div class="max-w-4xl space-y-6">
+<div class="flex flex-wrap gap-3 mb-4">
+<span class="bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-md backdrop-blur-md">Trending #1</span>
+<span class="bg-surface-container-highest/50 text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-md backdrop-blur-md">Sci-Fi</span>
+<span class="bg-surface-container-highest/50 text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-md backdrop-blur-md">Cyberpunk</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-headline font-extrabold tracking-tighter leading-tight">
+            NEON <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-dim">SYMPHONY</span>
+</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl font-body leading-relaxed">
+            In a world where memories are traded like currency, a rogue data-weaver must navigate the digital underworld of Neo-Shibuya to uncover a conspiracy that threatens to erase humanity's past.
+          </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed px-8 py-4 rounded-xl font-bold flex items-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(204,151,255,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Watch Now
+            </button>
+<button class="bg-surface-container-highest text-on-surface px-8 py-4 rounded-xl font-bold flex items-center gap-3 hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+              Add to List
+            </button>
+<button class="bg-surface-container-highest/40 backdrop-blur-md text-on-surface p-4 rounded-xl hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Details Bento Grid -->
+<section class="px-8 md:px-16 -mt-10 relative z-30">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Synopsis & Episodes -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Episode List -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-headline font-bold">Episodes</h2>
+<div class="flex gap-4">
+<span class="text-primary text-sm font-bold">Season 01</span>
+<span class="text-on-surface-variant text-sm">Season 02</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Episode Card 1 -->
+<div class="group bg-surface-container p-3 rounded-2xl flex gap-4 hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
+<div class="relative w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Ep 01" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Stunning cinematic wide shot of a futuristic neon city street with deep purple puddles reflecting glowing signs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOlmypUYor2zQQNl4A8cTk_UQzCfmLnXvmwuujluKCl8YnNHU6kbjwIZ-WOfbbToXKsf8dZ8B6wcSGYOHuHUdaciKZVwDbaH9cwYWA3BgKqc5wRPmfn9KgHVCWNWdiVZR66iM-FAT3eC1SYZcpFimP_VFliQja0i4lLqCAKOruLNjNrYy6F4gUVFGqIkvONXBmi_6rgsYrRe9CoxGjv3UCU_K8f3lGJAVDBGBfLG3Ki21PjzsB68lzFgKazX_Ab0Viq3tIn52TNw"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest">Episode 01</span>
+<h3 class="font-bold truncate">The Digital Awakening</h3>
+<span class="text-on-surface-variant text-xs">24 min</span>
+</div>
+</div>
+<!-- Episode Card 2 -->
+<div class="group bg-surface-container p-3 rounded-2xl flex gap-4 hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
+<div class="relative w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Ep 02" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of futuristic glowing circuitry embedded in skin, soft teal and purple lighting, cinematic macro photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA2I8iSiui4x16Hwf9LDqYIU1KMwZCdZ6iV595Y5u_wrAzobA6AF1khHxl37F5qM5oBqpt6OLiDQjGE8kiz6rSzJVsmUt0kLGY0kOERq-z2ovF6QvAlM3SOeYHWGMMmNx82FasXjESskVnbGqiUkQdp99LmFyajXusEeJAL5KasZ5EpGu21jqh5xmODmSIRUr-hIIrAf4-Wm0Pz4xIXaVxFS9ZWT5QSpLzc03DhdvnZzN1VnfALjvTbzxUm-P7-jPNR8ZJT5ksuQ"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest">Episode 02</span>
+<h3 class="font-bold truncate">Ghost in the Shell-Code</h3>
+<span class="text-on-surface-variant text-xs">23 min</span>
+</div>
+</div>
+<!-- Episode Card 3 -->
+<div class="group bg-surface-container p-3 rounded-2xl flex gap-4 hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
+<div class="relative w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Ep 03" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A stylized anime portrait of a character looking at a holographic data stream in a dark room with violet accent light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZIyo-qBhFDNEhuKnF6a2UTCmxVwGo1HoWRE9wp50_iguvmbTw7MbbQPPRUmBzbfm8cf77AEWj3jXgofyPm_DX1SZBTzPqiEWatNHiVT2oQbqjBDHIohBimbDIUzhGOf5Qw7hYvxzJ1iT5yk3k3N-uxsrnCM8hh-jLubJ-jgTSBj-dRKndXsw92PSlUJsZSKKS3UwfNNl3cD02XV_s6D889X56bOUTPrIDtg1iEDaDCPMw52BVSHBagXY4TkEL6ANoCWZR8Hz6Rw"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest">Episode 03</span>
+<h3 class="font-bold truncate">Neon Echoes</h3>
+<span class="text-on-surface-variant text-xs">25 min</span>
+</div>
+</div>
+<!-- Episode Card 4 -->
+<div class="group bg-surface-container p-3 rounded-2xl flex gap-4 hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
+<div class="relative w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Ep 04" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Atmospheric sunset over a rainy futuristic city, rain drops on a window in focus, soft violet and orange color palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEyGt2Y1WngmWzxRgvpFCFrQuxnmBSvNoVfbj0tEZoY3F7Qy8jDwkgrBYqcPPPmsgacCwQWdlB7WExnJqMTK1zBF6xwuOIyYH41jcp1piX9XOg4mo_pTVenkm-PwaoKRWy4l17sH8hzwVzXfsXq35m5A4_t-LTfnYTWcBinIwq20T844tglO-9whwL3QySWLAxJs4L6nbkx6y8JhbfLaz6Xu6bEOQzZtuvvLC3jBj9bobpBvD4l7WaYngCXHfQdjGdCbyyAgC3hQ"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest">Episode 04</span>
+<h3 class="font-bold truncate">Fallen Circuits</h3>
+<span class="text-on-surface-variant text-xs">22 min</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl font-bold transition-all">View All 24 Episodes</button>
+</div>
+</div>
+<!-- Sidebar Info -->
+<div class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container rounded-3xl p-8 space-y-8 shadow-[0_40px_60px_-15px_rgba(0,0,0,0.4)] border border-outline-variant/10">
+<div>
+<h3 class="text-[#adaaaa] text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Cast</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Actor" class="w-full h-full object-cover" data-alt="Portrait of a young Japanese actor with sharp features and stylized blue hair in cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZn2xitz7IvUJZr95qWgvfQla1knbNLbQTX60YZ1wAMYIef7vY4VUay7oNTlrvrZmefwgzUyaE8ygN3A6Fa6V9nyhLy9YvnDv_OqZhILvfpd1W_rjYyyTn78h8Uw5Y04XJF9N9IGK2kOlOGyuS9tlVqH_JlbixBjk7XGA7HWOJeCRtR3O1tNjgHuqvpAALEFKDUpV8PPd7heSboxZu2aPa7lN-DYRz3g633Kw6EbeO3CSGjdDa7T_wsMCUnUPut1aycSdXhh0y6g"/>
+</div>
+<div>
+<p class="font-bold text-sm">Yuki Tanaka</p>
+<p class="text-on-surface-variant text-xs">As Kaelen Vos</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Actor" class="w-full h-full object-cover" data-alt="Portrait of a woman with short silver hair wearing a tech-inspired high-collar jacket" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8rarYMWcALCfSQkoT9_PcPDG95MXCRAO4GKSyL6GFduAyZpDZP9OAqcrBsCY74TFannX8mSjRz_9Zu3I3814NiTcrxEclnyD3EJ-eabXkBPMJV1DDUeAx9gejxkmnmDoL5ghKkOaS4UgodG4WEHh1QYvCo2CjEsthnufHkK0kqsQs-MFRv14WHvzp0hA0fRJuV3osME1jvWqXJEjGuQ2doO8rXWzcXTSLm4Bh23tggf2pM3aTcGzWp9ncBAd8uY9E1qXlDUIw5A"/>
+</div>
+<div>
+<p class="font-bold text-sm">Reina Sato</p>
+<p class="text-on-surface-variant text-xs">As Mira 7</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Actor" class="w-full h-full object-cover" data-alt="Portrait of an older man with glasses and a thoughtful expression in a dark study setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy4_F9WcQtQ69b2eKIuGlo9Yjywwq-jM-DO-9p2pAB6mRVF1UtQqTw-Jc6uotk-8VlVzx2OTNlpl7mZasUvcQEBJUwiZvZyrWpzZ6Mmh7TX9kqu5ne3sshxl-wVGJ08Bga_0PJwl2fZtk2dkBpmpdi1ZS7oyIvOqmut3JonrnNJUz_9V1QKJx3Njx_ExjowkPK-laf5ecd7X9Lm3wxM0FaCuNcPrMIjZS8DnTxgbKEaYqBb_c3k15ms5AZl0QY8gAgYz2jkrUDfg"/>
+</div>
+<div>
+<p class="font-bold text-sm">Hiroshi Ito</p>
+<p class="text-on-surface-variant text-xs">As The Architect</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/20">
+<h3 class="text-[#adaaaa] text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Details</h3>
+<div class="grid grid-cols-2 gap-y-4 text-sm">
+<div>
+<p class="text-on-surface-variant text-xs">Studio</p>
+<p class="font-semibold">Mappa-X</p>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs">Released</p>
+<p class="font-semibold">Oct 2023</p>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs">Director</p>
+<p class="font-semibold">Kenji Kamiyama</p>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs">Rating</p>
+<p class="font-semibold">TV-MA</p>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<div class="bg-surface-bright/20 rounded-2xl p-4 flex items-center justify-between group cursor-pointer hover:bg-surface-bright/40 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">reviews</span>
+<div>
+<p class="font-bold text-xs uppercase tracking-wider">User Reviews</p>
+<p class="text-primary text-sm font-bold">8.9/10 <span class="text-on-surface-variant font-normal text-xs ml-1">(12.4k votes)</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- More Like This Section -->
+<section class="px-8 md:px-16 mt-24">
+<h2 class="text-2xl font-headline font-bold mb-8">More Like Neon Symphony</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+<!-- Poster 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-surface-container">
+<img alt="Title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Abstract anime poster with vibrant neon colors, fluid shapes, and a silhouette of a character in the center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFaLwFd-QXhUm1tewgyZNMH0pZUucvAiiYcc-fHiP1ngG0cB0wGrrNASyvPk4dhhrMV8NPH3dlYgmNjxtPn20pkVKia6iLmAVczRWMVaTnEDT_kEclt0USeMFinv4FORlOqimpWe4g8DsC5M49-CK50PUMa1q9D83SlGn-aFIt0zXREk47WTMdwJtZnjm3TP8NNT25TtKVrl5tXQ6pohCXt6u7Ii0jOf8GXnF3TJk02yDUNL5yybQe3AmUt6sy2-UwyuqoKEzAFA"/>
+<div class="absolute top-2 right-2 bg-primary/90 text-on-primary-fixed text-[10px] font-bold px-2 py-1 rounded">NEW</div>
+</div>
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Glitch Genesis</h4>
+<p class="text-on-surface-variant text-xs">Cyberpunk • 2024</p>
+</div>
+<!-- Poster 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-surface-container">
+<img alt="Title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Stunning digital art of a futuristic city with vertical gardens and hovering vehicles, bright daylight aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFJQUJM2k-JSw0rg3wmAmmh40LKwPC9nUF2uPUvxKLawHr-7mAaM7FrXVEqZHqskbYLZsLmdYTTR6GUNZ88OIbkElfYih3BckwmeJOI5zh3jEHPLbfPknZY8vp-fThm7YdNWGGhrPGqk05ExRRm9MyhMmJ9Q6y3MwDGZRDBpfDDkvh397pHInM_IUV6_lt1rN3zti0Oe76qvc2SM59ZsX7F0MKUp9dEhoGOLFHFY6SqIga8LxLlklq1ugSXZWeeZKS6_ag_9rkYQ"/>
+</div>
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Aether City</h4>
+<p class="text-on-surface-variant text-xs">Utopian • 2023</p>
+</div>
+<!-- Poster 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-surface-container">
+<img alt="Title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Abstract dark landscape with glowing purple light cracks on the ground, cinematic fantasy style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRg7fF9IRXUi6bSTJuvHao_pLsUJejnhZT1yBlFZMohfrXU--KodSiVh6FrLRFOTaUc1h2OAMssebqNQ7ij-zKqF2AwL7-e5nTIC4bK1WxOoE25jNKY1JkP3-DMmuZI_eVbx9vVhetuC5mZQWYmjJ8ymyB7NxM6J1U8R3FhQOU1CABh1fLgbZerfsrTqAsroKZOzO0DEOmeadwYXU9lTdWgf9oFtTX-bgkKy7OxFl1XqYXaM9pUL_zOiIj4uAd8AXB9OXQu3ONHw"/>
+</div>
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Void Walker</h4>
+<p class="text-on-surface-variant text-xs">Fantasy • 2022</p>
+</div>
+<!-- Poster 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-surface-container">
+<img alt="Title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Minimalist geometric composition with neon orange and deep black, sharp shadows, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-AvwKG5Ul_R-jFLkn9Ip9sEY9wl6EfKN6zg-vESXS-cedzZctn8XIxF62O7KGhGH-G437Vd4fxpHMqppZVs8l_QICWAWcIMU4w5hgQsKm-gXm_nJ4RcEMBjKk1-SQ0oL0RlyF7f8hOTt3YX-p3YCYrA7igNpj9l3HOSFc2iuXaw5hoH6w7Jgn_Y2LEjNMSNWz9YgrWy2TIO8e1uzEzCNobYv15CTNXheNctBiNJjlJ9rsFeTuml3J-F7heTerTAxbvw8O8Y1IPw"/>
+</div>
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Pulse Zero</h4>
+<p class="text-on-surface-variant text-xs">Action • 2024</p>
+</div>
+<!-- Poster 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-2xl overflow-hidden mb-3 bg-surface-container">
+<img alt="Title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Atmospheric digital illustration of a misty mountain range at night with a large purple moon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDX7T9lLboIZfR7LMVW5tgvl0bzBGs4fWQQ_cBEukc9pXjFARSXueAOeT1tjsSnJSvW-1i_G3Sh-Kj2RsqZip1dklhKu8F3BLK-L5d58IxDD9cW8HHUY921Fqt4gWrsb0DzOiCxRsnKEi-dlHXtdkosolT22F14NlQ2qQtLgwhPnXvmMT0F94Jwz1g5L3G5ElUYiKzlMSL1revAdl5H-DgKYUu3Z1z29BChdkN0q1JTB1VZTUtJdg45mU6ahhWJ5g2zpDghmqBxw"/>
+</div>
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Starlight Echo</h4>
+<p class="text-on-surface-variant text-xs">Drama • 2023</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Navigation Shell (BottomNavBar) -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-[#131313]/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-[#484847]/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] font-['Inter'] text-[10px] uppercase tracking-widest">
+<div class="flex flex-col items-center justify-center text-[#adaaaa] hover:text-[#cc97ff] active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">home</span>
+<span>Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#cc97ff] scale-110 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">search</span>
+<span>Browse</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#adaaaa] hover:text-[#cc97ff] active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">movie_filter</span>
+<span>Watchlist</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#adaaaa] hover:text-[#cc97ff] active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">person</span>
+<span>Profile</span>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether Cinema - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#360061",
+              "primary": "#cc97ff",
+              "error-dim": "#d73357",
+              "error-container": "#a70138",
+              "on-primary": "#47007c",
+              "on-error-container": "#ffb2b9",
+              "tertiary": "#ff95a0",
+              "on-secondary-container": "#f1bfff",
+              "tertiary-fixed-dim": "#fa7c8b",
+              "on-tertiary": "#680921",
+              "on-primary-fixed-variant": "#430076",
+              "surface-container-low": "#091328",
+              "surface-tint": "#cc97ff",
+              "on-tertiary-container": "#570018",
+              "on-secondary": "#530b6f",
+              "primary-container": "#c284ff",
+              "inverse-primary": "#842cd3",
+              "primary-fixed-dim": "#b971ff",
+              "on-tertiary-fixed": "#39000d",
+              "primary-dim": "#9c48ea",
+              "inverse-surface": "#faf8ff",
+              "tertiary-dim": "#f47786",
+              "tertiary-fixed": "#ff909c",
+              "on-secondary-fixed": "#550e71",
+              "surface-dim": "#060e20",
+              "secondary": "#e197fc",
+              "surface-container-lowest": "#000000",
+              "surface-container-high": "#141f38",
+              "on-primary-fixed": "#000000",
+              "on-tertiary-fixed-variant": "#711227",
+              "outline-variant": "#40485d",
+              "inverse-on-surface": "#4d556b",
+              "on-background": "#dee5ff",
+              "secondary-fixed-dim": "#ebaeff",
+              "secondary-dim": "#d28aed",
+              "secondary-fixed": "#f1c1ff",
+              "on-error": "#490013",
+              "surface-bright": "#1f2b49",
+              "surface-variant": "#192540",
+              "on-surface-variant": "#a3aac4",
+              "surface": "#060e20",
+              "tertiary-container": "#fe7e8e",
+              "secondary-container": "#6a2785",
+              "primary-fixed": "#c284ff",
+              "error": "#ff6e84",
+              "surface-container": "#0f1930",
+              "on-surface": "#dee5ff",
+              "on-secondary-fixed-variant": "#753290",
+              "outline": "#6d758c",
+              "background": "#060e20",
+              "surface-container-highest": "#192540"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #060e20;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    overflow: hidden
+    }
+.cinematic-bg {
+    background-image: linear-gradient(to right, rgba(6, 14, 32, 1) 30%, rgba(6, 14, 32, 0.4) 100%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuCsYByrYMANt_lDU8f4HUaURAgEfxwffUS2QWdbS6bQRx5E_aMpt59eC0UlNMEkUkaZ0NVose5lMYtJD_fXFcK2WxSfdQpW8WTr5TfUG15k5OLY14CiZqNk_hEyF6UM6joHB8ndrcXlhomi4xotS44t_WnZqPSaNEu0lW_3MWZAaFxDOcsFDxg_CGOR3SDBbXwMqqUNsboLRJhheAAGCkvgIRW2FWkH28lDbYA191EDSKnN-GDiV_mVuJHZ89U06s9kah5NENiu2w);
+    background-size: cover;
+    background-position: center
+    }
+.glass-panel {
+    backdrop-filter: blur(40px);
+    background: rgba(15, 25, 48, 0.7)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }</style>
+</head>
+<body class="text-on-surface min-h-screen flex items-center justify-center">
+<!-- Cinematic Background Wrapper -->
+<div class="fixed inset-0 cinematic-bg z-0" data-alt="dramatic wide shot of a classic cinema theater with velvet seats and a glowing silver screen in low atmospheric lighting"></div>
+<!-- Light Leak Effect -->
+<div class="fixed -top-24 -right-24 w-96 h-96 bg-primary/20 blur-[120px] rounded-full z-0"></div>
+<div class="fixed -bottom-24 -left-24 w-96 h-96 bg-secondary/10 blur-[120px] rounded-full z-0"></div>
+<main class="relative z-10 w-full max-w-6xl px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<!-- Left Column: Brand & Hero Messaging -->
+<div class="hidden lg:flex flex-col space-y-8">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(204,151,255,0.4)]">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl font-bold">movie_filter</span>
+</div>
+<span class="text-3xl font-black tracking-tighter text-primary uppercase font-headline">APERTURE</span>
+</div>
+<div class="space-y-4">
+<h1 class="text-6xl font-extrabold tracking-tight leading-none text-on-surface">
+                    Cinema in its <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Purest Form.</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed">
+                    Experience curated masterpieces, exclusive premieres, and the magic of the silver screen from the comfort of your sanctuary.
+                </p>
+</div>
+<div class="flex items-center space-x-6 pt-4">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a young woman with a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR0Ul1RcHQ1F1TakbF551b9elzkCaS09ANA6lhZXQ0Y5vf-nh8L8N8h3GcqnSDfZxtuAcixyh1myxAGZLSx9dcFCLnDciPdHRvwtIFP4tS1H6DmxadCvijwsxJQbXFHRYCgON348Cqp-2q-40xkgbE9DTPo3arUe7FrJAepKptYsoLvW33d1CyXyzRuMztdQaxG4OF9mMPIowtKjYL46drB65OZfqfKUPCvOuazfkh4N3VxYRqdnPt8rczVu1l_z8PLUDciHNJqg"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a smiling man in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ_z__m2t6eZcL6yUJJF3pigjZiNYA6pH1pzBOY_AoHEHNxBPyhiYTEPAh2VtSbGg91HH6iYDfcGN0QanOhHrumEbC_oxLW0VwwOHpG_q7wDfWAhxU2c8B7ChvLUTF5X0Jh-Fm5fY1eiMYzvO2sxQ_E7e3nn-TdHuNBD1lsr4wDKTISxeaFvW40y9BpnzIxCu9YHh5q49NiwnI4yu9PqBPUlEfhjq67v031ZmrpIz0_1F2gs829HWblRr0HBRH_P0_Y0OqjVAvCw"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a woman with vibrant hair color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUZyv4KblVdLIiq2edqRGqWXVxQ_hsQFhwd3si_m7GfDdo0U-MxAoazYfqPksxaJhanvGxuPycrVLLSo3NQveY8UWKjaOttNA2KSm0oR4fLVFktnbUJqIpvsZdgj8r0AJR5M4HurbyQ8Q79A6RjGm-P0wUorLZE0vp4FNNafS8o2tyqo8_WCFpm3Cs5_5Ei9gJu8iJ-aP0VRU9Dv0IobMZNnwNZm25iQnox9itBq3aHuczy8281aSBBKK5bCn2UEHsmSoOH8SjPQ"/>
+</div>
+</div>
+<p class="text-sm font-medium text-on-surface-variant">Joined by <span class="text-on-surface font-bold">2.4k+</span> cinephiles today</p>
+</div>
+</div>
+<!-- Right Column: Login Form Panel -->
+<div class="flex justify-center lg:justify-end">
+<div class="glass-panel w-full max-w-md p-10 rounded-3xl shadow-2xl border border-outline-variant/10">
+<!-- Mobile Logo -->
+<div class="lg:hidden flex justify-center mb-8">
+<span class="text-3xl font-black tracking-tighter text-primary uppercase font-headline">APERTURE</span>
+</div>
+<div class="mb-10 text-center lg:text-left">
+<h2 class="text-3xl font-bold text-on-surface mb-2 tracking-tight">Welcome Back</h2>
+<p class="text-on-surface-variant">Please enter your credentials to continue.</p>
+</div>
+<form class="space-y-6">
+<!-- Identity Input -->
+<div class="space-y-2">
+<label class="text-sm font-semibold uppercase tracking-widest text-on-surface-variant/80 ml-1">Email or Username</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">alternate_email</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300" placeholder="cinephile@aether.com" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-sm font-semibold uppercase tracking-widest text-on-surface-variant/80">Password</label>
+<a class="text-xs font-bold text-primary hover:text-primary-container transition-colors uppercase tracking-wider" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl py-4 pl-12 pr-12 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim py-4 rounded-xl text-on-primary-fixed font-bold text-lg shadow-[0_8px_30px_rgba(204,151,255,0.3)] hover:shadow-[0_12px_40px_rgba(204,151,255,0.5)] active:scale-[0.98] transition-all duration-300 uppercase tracking-widest">
+                        Enter Theater
+                    </button>
+</form>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest">
+<span class="px-4 bg-surface-container text-outline">Or connect with</span>
+</div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4 mb-10">
+<button class="flex items-center justify-center space-x-3 bg-surface-container-highest/50 hover:bg-surface-container-highest border border-outline-variant/20 py-3 rounded-xl transition-colors group">
+<img alt="Google" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBje0x9UlvUkyW-W9Vda6OGMz1NJgHfozyxEWSv4CJio0nPdEAq3rPOdMJ_UhcJUlumwKSKcoZ1bsSusWF7XtPGEMjs1jKHmygltQtngaCg2SEM7Ksa9Ej07NA2uFJyUIi10B9IDVrsqmpIA96Pe7zBLjamKdMXdNRL2csUA_YduEv4Kw6O3zdeO4lHOeTDpRNgtVFi1UjW8KNq9QLDvIBdZuStd1uVgU693in1WQbhetTGQ5M9plQRrXjc2prLirxbKmaUzk7yQA"/>
+<span class="text-sm font-bold text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center space-x-3 bg-surface-container-highest/50 hover:bg-surface-container-highest border border-outline-variant/20 py-3 rounded-xl transition-colors group">
+<span class="material-symbols-outlined text-on-surface/80 group-hover:text-on-surface" style="font-variation-settings: 'FILL' 1;">ios</span>
+<span class="text-sm font-bold text-on-surface">Apple</span>
+</button>
+</div>
+<!-- Footer Link -->
+<p class="text-center text-on-surface-variant font-medium">
+                    New to the club? 
+                    <a class="text-primary font-bold hover:underline ml-1 underline-offset-4 decoration-primary/30" href="#">Create an Account</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Terms -->
+<footer class="fixed bottom-8 w-full text-center z-10 px-6">
+<p class="text-[10px] uppercase tracking-[0.2em] text-outline font-medium opacity-60">
+            AETHER CINEMA © 2024 • <a class="hover:text-on-surface-variant transition-colors" href="#">Privacy</a> • <a class="hover:text-on-surface-variant transition-colors" href="#">Terms</a>
+</p>
+</footer>
+</body></html>

@@ -1,0 +1,12 @@
+/.env
+.env
+/errors.log
+*.sqlite
+*.db
+database/*.sqlite
+database/db.sqlite
+storage/*
+public/storage/avatars/*
+*.zip
+errors.txt
+errors.txt
