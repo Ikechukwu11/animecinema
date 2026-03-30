@@ -48,7 +48,7 @@ function auth_login_render(array $state)
                     data-model="email"
                     value="<?= htmlspecialchars($state['email']) ?>"
                     class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300"
-                    placeholder="cinephile@aether.com"
+                    placeholder="you@email.com"
                     required>
             </div>
         </div>

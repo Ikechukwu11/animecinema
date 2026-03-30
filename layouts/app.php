@@ -23,7 +23,7 @@ if ($user) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="<?= htmlspecialchars($theme_color) ?>">
-    <title><?= htmlspecialchars($seo['title'] ?? 'Anime Cinema') ?></title>
+    <title><?= htmlspecialchars($seo['title'] ?? 'AnimeCinema') ?></title>
     <link rel="manifest" href="/manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -128,13 +128,33 @@ if ($user) {
             <span class="material-symbols-outlined">search</span>
             Browse
         </a>
-        <a href="/profile" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-            <span class="material-symbols-outlined">person</span>
-            Profile
-        </a>
+        <?php if ($user): ?>
+            <a href="/watchlist" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">bookmark</span>
+                Watchlist
+            </a>
+
+            <a href="/history" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">history</span>
+                History
+            </a>
+            <a href="/profile" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+        <?php else: ?>
+            <a href="/login" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">login</span>
+                Login
+            </a>
+            <a href="/register" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">person_add</span>
+                Register
+            </a>
+        <?php endif ?>
     </footer>
 
-    <script src="/assets/spa.js"></script>
+    <script src="/assets/js/spa.js"></script>
     <!-- <script shadow>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

@@ -45,7 +45,7 @@ if (auth_check('user')) {
             <div class="glass-panel w-full max-w-md p-8 md:p-10 rounded-3xl shadow-2xl border border-outline-variant/10">
                 <!-- Mobile Logo -->
                 <div class="lg:hidden flex justify-center mb-8">
-                    <span class="text-3xl font-black tracking-tighter text-primary uppercase font-headline">AnimeCinema</span>
+                    <span class="text-3xl font-black text-glow bg-gradient-to-r from-primary to-primary-dim bg-clip-text text-transparent font-black tracking-tighter text-primary font-headline">AnimeCinema</span>
                 </div>
 
                 <?= component_render('auth_login', ['guard' => 'user']) ?>

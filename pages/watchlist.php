@@ -5,11 +5,11 @@ load_files(['actions/wishlist_actions.php']);
 auth_require('user');
 
 $user = auth_user('user');
-$currentCategory = $_GET['tab'] ?? 'watching';
+$currentCategory = $_GET['tab'] ?? 'plan_to_watch';
 
 $categories = [
-    'watching' => 'Currently Watching',
     'plan_to_watch' => 'Plan to Watch',
+    'watching' => 'Currently Watching',
     'completed' => 'Completed',
     'on_hold' => 'On Hold',
     'dropped' => 'Dropped'
@@ -26,7 +26,7 @@ $items = wishlist_get_for_user($user['id'], $currentCategory);
             <p class="text-on-surface-variant max-w-2xl font-medium">Your personal curated collection of cinematic journeys. Organized, categorized, and ready for your next session.</p>
         </div>
 
-        <div class="flex bg-surface-container-high p-1 rounded-2xl border border-outline-variant/10">
+        <div class="flex bg-surface-container-high p-1 rounded-2xl border border-outline-variant/10 overflow-x-auto">
             <?php foreach ($categories as $key => $label): ?>
                 <a href="/watchlist?tab=<?= $key ?>"
                     data-navigate

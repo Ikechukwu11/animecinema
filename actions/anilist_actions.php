@@ -53,8 +53,8 @@ function anilist_query(string $query, array $variables = [], string $cache_key =
     });
   } catch (\Throwable $e) {
     error_log("AniList API Exception (not cached): " . $e->getMessage());
-    die($e->getMessage());
-    //return null; // Return empty array, but do not cache
+    //die($e->getMessage());
+    return null; // Return empty array, but do not cache
   }
 }
 

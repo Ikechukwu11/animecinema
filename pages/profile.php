@@ -183,6 +183,7 @@ $tab = $_GET['tab'] ?? 'profile';
                             <h3 class="font-black text-lg mb-1">Sign Out</h3>
                             <p class="text-on-surface-variant text-sm">End your current session. You can log back in at any time.</p>
                         </div>
+                        <?= component_render_lazy('auth_logout') ?>
                         <button class="shrink-0 px-8 py-3 bg-surface-container-highest text-on-surface-variant rounded-2xl font-black text-sm hover:text-on-surface transition-all"
                             spark:click="call:auth_action_logout,confirm:'Are you sure you want to sign out?'">
                             Sign Out

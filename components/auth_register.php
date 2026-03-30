@@ -45,7 +45,7 @@ function auth_register_render(array $state)
                     data-model="username"
                     value="<?= htmlspecialchars($state['username'] ?? '') ?>"
                     class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
-                    placeholder="cinemaphile_99"
+                    placeholder="animecinema"
                     required>
             </div>
         </div>
@@ -61,7 +61,7 @@ function auth_register_render(array $state)
                     data-model="email"
                     value="<?= htmlspecialchars($state['email']) ?>"
                     class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
-                    placeholder="viewer@aether.com"
+                    placeholder="you@email.com"
                     required>
             </div>
         </div>

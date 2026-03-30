@@ -2,27 +2,61 @@
 /**
  * Component: Anime Wishlist Button (Universal Manager)
  * A state-aware component for managing watchlist presence and categorization.
- * 
- * Props:
- * - anime_id (int)
- * - anime_title (string)
- * - anime_cover (string)
- * - mode (string) 'hero', 'card', 'minimal'
- * - color (string) Tailwind color class for active state
  */
-return function(array $props) {
-    if (session_status() === PHP_SESSION_NONE) session_start();
-    
-    $animeId = (int)$props['anime_id'];
-    $mode = $props['mode'] ?? 'card';
+
+load_files(['actions/wishlist_actions.php']);
+
+function anime_wishlist_btn_state(array $props = [])
+{
+    $animeId = (int)($props['anime_id'] ?? 0);
     $userId = auth_check('user') ? auth_user('user')['id'] : null;
     
     // Check current status
-    $status = 'none';
-    if ($userId) {
+    $status = $props['status'] ?? 'none';
+    
+    if ($status === 'none' && $userId && $animeId) {
         $row = db_query("SELECT category FROM wishlists WHERE user_id = ? AND anime_id = ?", [$userId, $animeId])->fetch();
         $status = $row['category'] ?? 'none';
     }
+
+    return [
+        'anime_id'    => $animeId,
+        'anime_title' => $props['anime_title'] ?? 'Unknown',
+        'anime_cover' => $props['anime_cover'] ?? '',
+        'mode'        => $props['mode'] ?? 'card',
+        'status'      => $status,
+        'user_id'     => $userId
+    ];
+}
+
+/**
+ * Action Bridges to bridge SPA positional args to associative state expected by wishlist_actions.php
+ */
+function anime_wishlist_btn_action_update_category(array &$state, int $anime_id, string $category, string $title, string $cover) {
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    $state['anime_id'] = $anime_id;
+    $state['category'] = $category;
+    $state['anime_title'] = $title;
+    $state['anime_cover'] = $cover;
+    $state['status'] = $category; // Update local status for re-render
+    
+    wishlist_action_update_category($state);
+}
+
+function anime_wishlist_btn_action_remove(array &$state, int $anime_id) {
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    $state['anime_id'] = $anime_id;
+    $state['status'] = 'none'; // Update local status for re-render
+    
+    wishlist_action_remove($state);
+}
+
+function anime_wishlist_btn_render(array $state)
+{
+    $animeId = $state['anime_id'];
+    $mode = $state['mode'];
+    $userId = $state['user_id'];
+    $status = $state['status'];
 
     $options = [
         'watching' => ['label' => 'Watching', 'icon' => 'play_circle', 'color' => 'text-primary'],
@@ -49,7 +83,7 @@ return function(array $props) {
 
 <div class="relative inline-block text-left wishlist-manager-container" data-anime-id="<?= $animeId ?>">
     <button type="button" 
-            class="<?= $btnClasses ?> <?= $isInList ? 'border-primary/50' : '' ?>"
+            class="<?= $btnClasses ?> <?= $isInList ? 'border-primary/50 text-primary' : '' ?>"
             onclick="const d = this.nextElementSibling; document.querySelectorAll('.wishlist-dropdown').forEach(x => x !== d && x.classList.add('hidden')); d.classList.toggle('hidden');">
         
         <?php if ($isInList): ?>
@@ -84,7 +118,8 @@ return function(array $props) {
                 <?php foreach ($options as $key => $opt): ?>
                     <button 
                        class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:text-primary hover:bg-primary/10 transition-all <?= ($status === $key) ? 'bg-primary/5 text-primary' : '' ?>"
-                       spark:click="call:wishlist_action_update_category,anime_id:<?= $animeId ?>,category:<?= $key ?>,anime_title:<?= htmlspecialchars(json_encode($props['anime_title'] ?? 'Title')) ?>,anime_cover:<?= htmlspecialchars(json_encode($props['anime_cover'] ?? '')) ?>,target:closest('.wishlist-manager-container'),yield:component_render,name:anime_wishlist_btn,props:<?= htmlspecialchars(json_encode($props)) ?>.status=<?= $key ?>">
+                       data-click="update_category"
+                       data-args='[<?= $animeId ?>, "<?= $key ?>", <?= json_encode($state['anime_title']) ?>, <?= json_encode($state['anime_cover']) ?>]'>
                         <span class="material-symbols-outlined text-sm <?= ($status === $key) ? '' : $opt['color'] ?>" <?= ($status === $key) ? "style=\"font-variation-settings: 'FILL' 1;\"" : '' ?>><?= $opt['icon'] ?></span>
                         <?= $opt['label'] ?>
                     </button>
@@ -94,7 +129,9 @@ return function(array $props) {
                     <div class="border-t border-outline-variant/10 my-1"></div>
                     <button 
                        class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold text-error hover:bg-error/10 transition-all"
-                       spark:click="call:wishlist_action_remove,anime_id:<?= $animeId ?>,confirm:'Remove from your collection?',target:closest('.wishlist-manager-container'),yield:component_render,name:anime_wishlist_btn,props:<?= htmlspecialchars(json_encode($props)) ?>.status=none">
+                       data-click-confirm="remove"
+                       data-confirm="Remove this anime from your list?"
+                       data-args='[<?= $animeId ?>]'>
                         <span class="material-symbols-outlined text-sm">delete</span>
                         Remove from List
                     </button>
@@ -103,4 +140,5 @@ return function(array $props) {
         </div>
     </div>
 </div>
-<?php }; ?>
+<?php
+}
