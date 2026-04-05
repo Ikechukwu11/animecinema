@@ -30,6 +30,7 @@ function anilist_query(string $query, array $variables = [], string $cache_key =
         'Accept: application/json'
       ]);
       curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
       $response = curl_exec($ch);
       $error = curl_error($ch);
@@ -91,6 +92,7 @@ function anilist_query1(string $query, array $variables = [], string $cache_key 
       ]);
       // Handle local dev environment SSL issues proactively
       curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
       $response = curl_exec($ch);
       $error = curl_error($ch);
@@ -142,6 +144,7 @@ function anilist_queryy(string $query, array $variables = [], string $cache_key 
     ]);
     // Handle local dev environment SSL issues proactively
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
     $response = curl_exec($ch);
     $error = curl_error($ch);

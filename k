@@ -178,6 +178,8 @@ switch ($command) {
     echo "Project zipped successfully: $zipFile\n";
     break;
 
+
+
   default:
     echo "Usage:\n";
     echo "  php k tailwind:watch     # Tailwind CSS watch\n";
@@ -187,5 +189,6 @@ switch ($command) {
     echo "  php k js:build           # JS production build\n";
     echo "  php k build              # Build CSS + JS for production\n";
     echo "  php k zip                # Zip project excluding lib, storage/avatar, storage/documents, .env\n";
+
     break;
 }

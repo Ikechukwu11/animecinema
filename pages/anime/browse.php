@@ -237,7 +237,7 @@ $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror
     });
 
     // Handle search form submission via SPA
-    const searchForm = document.querySelector('[data-search-form]');
+    var searchForm = document.querySelector('[data-search-form]');
     if (searchForm) {
         searchForm.addEventListener('submit', (e) => {
             e.preventDefault();

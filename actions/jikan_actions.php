@@ -12,6 +12,7 @@ function jikan_query(string $endpoint, string $cache_key = '', int $ttl = 3600):
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
             $response = curl_exec($ch);
 

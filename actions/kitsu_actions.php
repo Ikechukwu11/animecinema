@@ -21,6 +21,7 @@ function kitsu_query(string $endpoint, array $params = [], string $cache_prefix 
         ]);
         curl_setopt($ch, CURLOPT_USERAGENT, 'AetherCinema/1.0');
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
         $response = curl_exec($ch);
 
