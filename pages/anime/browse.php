@@ -3,6 +3,7 @@ load_files(['actions/anilist_actions.php', 'actions/wishlist_actions.php']);
 
 $layout = 'app';
 $seo = ['title' => 'Browse Anime - AnimeCinema'];
+$page_name = 'browse';
 
 // 1. Extract Filters
 $filters = [
@@ -82,7 +83,7 @@ $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror
                 <h2 class="font-headline text-3xl font-black tracking-tightest">Trending This Week</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-[900px] md:h-[600px]">
                 <?php foreach (array_slice($trending_bento, 0, 4) as $idx => $anime):
                     $is_main = ($idx === 0);
                     $is_wide = ($idx === 3);
@@ -104,7 +105,7 @@ $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror
                                         <?= $anime['averageScore'] ?>%
                                     </div>
                                 </div>
-                                <h3 class="<?= $is_main ? 'text-4xl md:text-5xl' : 'text-xl md:text-2xl' ?> font-headline font-black text-on-surface leading-tight drop-shadow-2xl">
+                                <h3 class="<?= $is_main ? 'text-2xl md:text-5xl' : 'text-xl md:text-2xl' ?> font-headline font-black text-on-surface leading-tight drop-shadow-2xl">
                                     <?= $anime['title']['english'] ?? $anime['title']['romaji'] ?>
                                 </h3>
                             </div>
@@ -231,7 +232,7 @@ $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror
             const url = new URL(window.location);
             url.searchParams.set('genre', genre);
             url.searchParams.set('page', '1');
-            window.router.navigate(url.pathname + url.search);
+            navigate(url.pathname + url.search);
         });
     });
 
@@ -245,7 +246,7 @@ $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror
             const url = new URL(window.location);
             url.searchParams.set('q', q);
             url.searchParams.set('page', '1');
-            window.router.navigate(url.pathname + url.search);
+            navigate(url.pathname + url.search);
         });
     }
 </script>

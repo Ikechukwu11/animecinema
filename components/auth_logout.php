@@ -15,14 +15,18 @@ function auth_logout_action_submit()
 
 function auth_logout_render(array $state)
 {
+    $type = $state['type'] ?? 'navbar';
 ?>
     <form data-submit.confirm="submit"
-        data-confirm-title="Log Out Session"
+        data-confirm-title="Sign Out"
         data-confirm="Are you sure you want to end your current session?"
-        data-confirm-yes="Yes, Log Out"
+        data-confirm-yes="Yes, Sign Out"
         style="margin: 0;">
-        <button type="submit" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(239, 68, 68, 0.2)'" onmouseout="this.style.background='rgba(239, 68, 68, 0.1)'">
-            Log Out Session
+        <button type="submit"
+            class="font-semibold cursor-pointer transition-colors
+            text-red-500 border border-red-500/20
+            bg-red-500/10 hover:bg-red-500/20 px-6 py-2 <?= !$type === 'navbar' ? 'rounded-lg' : 'w-full' ?>">
+            Sign Out
         </button>
     </form>
 <?php

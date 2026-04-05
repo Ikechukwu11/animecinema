@@ -50,7 +50,7 @@ Event Data Structure:
   {
     type: "PLAYER_EVENT",
     data: {
-      event: "play" | "pause" | "time" | "complete",
+      event: "play" | "pause" | "time" | "complete" | "ended",
       tmdbId: number,
       duration: number,
       currentTime: number,

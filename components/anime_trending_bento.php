@@ -4,7 +4,7 @@ load_files(['actions/anilist_actions.php', 'actions/wishlist_actions.php']);
 function anime_trending_bento_state(array $props = [])
 {
     // Fetch top 4 for bento grid
-    $trending = anilist_get_trending(1, 4);
+    $trending = anilist_get_trending(1, 5);
     return [
         'trending' => $trending,
         'loading' => false
@@ -18,15 +18,15 @@ function anime_trending_bento_render(array $state)
     if (empty($trending)) return '';
 
     // Map trending items into bento slots
-    $main = $trending[0] ?? null;
-    $sec = $trending[1] ?? null;
-    $ter = $trending[2] ?? null;
-    $wide = $trending[3] ?? null;
+    $main = $trending[1] ?? null;
+    $sec = $trending[2] ?? null;
+    $ter = $trending[3] ?? null;
+    $wide = $trending[4] ?? null;
 ?>
     <section class="max-w-[1400px] mx-auto px-8 md:px-16 mt-20 mb-20">
         <h2 class="font-headline text-3xl font-black tracking-tighter text-on-surface mb-8">Trending This Week</h2>
 
-        <div class="bento-grid h-auto md:h-[600px] gap-6">
+        <div class="bento-grid h-[900px] md:h-[600px] gap-6">
 
             <!-- Main Feature (2x2) -->
             <?php if ($main): ?>
@@ -37,9 +37,9 @@ function anime_trending_bento_render(array $state)
                         <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-8 md:p-12 space-y-3">
                             <span class="bg-primary/20 text-primary text-[10px] font-bold px-3 py-1 rounded-full backdrop-blur-md border border-primary/20 uppercase tracking-widest">
-                                Global Top #1
+                                Global Top #2
                             </span>
-                            <h3 class="text-4xl md:text-5xl font-black tracking-tightest leading-none drop-shadow-2xl">
+                            <h3 class="text-2xl md:text-5xl font-black tracking-tightest leading-none drop-shadow-2xl">
                                 <?= htmlspecialchars($main['title']['english'] ?? $main['title']['romaji']) ?>
                             </h3>
                             <p class="text-on-surface-variant max-w-md line-clamp-2 text-sm md:text-base opacity-80">
@@ -47,9 +47,11 @@ function anime_trending_bento_render(array $state)
                             </p>
                         </div>
                     </a>
+
                     <div class="absolute top-4 right-4 z-20">
                         <?= component_render('anime_wishlist_btn', ['anime_id' => $main['id'], 'anime_title' => $main['title']['english'] ?? $main['title']['romaji'], 'anime_cover' => $main['coverImage']['extraLarge'] ?? '', 'mode' => 'card']); ?>
                     </div>
+
                 </div>
             <?php endif; ?>
 
@@ -61,7 +63,7 @@ function anime_trending_bento_render(array $state)
                         <div class="absolute inset-0 bg-black/40"></div>
                         <div class="absolute bottom-6 left-6">
                             <h4 class="text-xl font-black tracking-tightest leading-tight"><?= htmlspecialchars($sec['title']['english'] ?? $sec['title']['romaji']) ?></h4>
-                            <p class="text-[10px] uppercase font-bold tracking-widest text-primary mt-1">Trending #2</p>
+                            <p class="text-[10px] uppercase font-bold tracking-widest text-primary mt-1">Trending #3</p>
                         </div>
                     </a>
                     <div class="absolute top-4 right-4 z-20">
@@ -78,7 +80,7 @@ function anime_trending_bento_render(array $state)
                         <div class="absolute inset-0 bg-black/40"></div>
                         <div class="absolute bottom-6 left-6">
                             <h4 class="text-xl font-black tracking-tightest leading-tight"><?= htmlspecialchars($ter['title']['english'] ?? $ter['title']['romaji']) ?></h4>
-                            <p class="text-[10px] uppercase font-bold tracking-widest text-primary mt-1">Trending #3</p>
+                            <p class="text-[10px] uppercase font-bold tracking-widest text-primary mt-1">Trending #4</p>
                         </div>
                     </a>
                     <div class="absolute top-4 right-4 z-20">
@@ -99,7 +101,7 @@ function anime_trending_bento_render(array $state)
                                 <h4 class="text-2xl md:text-3xl font-black tracking-tightest leading-tight mb-2">
                                     <?= htmlspecialchars($wide['title']['english'] ?? $wide['title']['romaji']) ?>
                                 </h4>
-                                <p class="text-primary text-[10px] font-bold uppercase tracking-widest">Aether Discovery Choice</p>
+                                <p class="text-primary text-[10px] font-bold uppercase tracking-widest">Discovery Choice</p>
                             </div>
                         </div>
                     </a>

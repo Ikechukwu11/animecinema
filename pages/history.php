@@ -20,7 +20,11 @@ $history = watch_get_history($user['id'], null, 50);
 
         <?php if (!empty($history)): ?>
             <button class="shrink-0 px-6 py-3 bg-surface-container-highest rounded-2xl text-xs font-black uppercase tracking-widest text-on-surface-variant hover:text-error transition-all"
-                spark:click="call:watch_action_clear_all_history,confirm:'Wipe your entire watch history? This cannot be undone.',target:closest('.history-page'),remove:true">
+                data-click.confirm="clear_all_history"
+                data-confirm-title="Clear Watch History"
+                data-confirm-message="Wipe your entire watch history? This cannot be undone."
+                data-confirm-yes="Yes, Clear"
+                data-confirm-no="Cancel">
                 <span class="material-symbols-outlined text-sm align-middle mr-1">delete_sweep</span>
                 Clear All History
             </button>
@@ -69,7 +73,7 @@ $history = watch_get_history($user['id'], null, 50);
                         </h3>
 
                         <!-- Actions row -->
-                        <div class="flex gap-3 mt-auto">
+                        <div class="flex items-center gap-3 mt-auto">
                             <a href="/watch/<?= $item['anime_id'] ?>?ep=<?= $item['episode'] ?>" data-navigate
                                 class="flex-1 py-2.5 bg-primary text-bg rounded-xl font-black text-[10px] uppercase tracking-widest text-center hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary/20">
                                 Resume

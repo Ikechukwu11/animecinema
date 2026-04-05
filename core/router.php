@@ -4,11 +4,20 @@ declare(strict_types=1);
 /**
  * Resolve Next.js style dynamic paths (e.g. /posts/123 -> pages/posts/[id].php)
  */
-function router_resolve_dynamic(string $uri, array &$params): ?string {
+function router_resolve_dynamic(string $uri, array &$params, bool $is_api = false): ?string {
     $segments = explode('/', trim($uri, '/'));
     if ($segments[0] === '') array_shift($segments); // Handle '/' root edge case
     
-    $current = realpath(__DIR__ . '/../pages');
+    if ($is_api && isset($segments[0]) && $segments[0] === 'api') {
+        array_shift($segments);
+    }
+    
+    $base_dir = $is_api ? __DIR__ . '/../api' : __DIR__ . '/../pages';
+    $current = realpath($base_dir);
+    
+    if (!$current) {
+        return null;
+    }
     
     foreach ($segments as $segment) {
         if (!is_dir($current)) {
@@ -98,10 +107,19 @@ function router_dispatch(array $server) {
         return component_handle_action($component_name, $payload);
     }
 
+    $is_api_route = str_starts_with($uri, '/api/') || $uri === '/api';
+
     $params = [];
-    $page_file = router_resolve_dynamic($uri, $params);
+    $page_file = router_resolve_dynamic($uri, $params, $is_api_route);
 
     if (!$page_file) {
+        if ($is_api_route) {
+            http_response_code(404);
+            header('Content-Type: application/json');
+            echo json_encode(['error' => 'API Route Not Found']);
+            return;
+        }
+
         http_response_code(404);
         view_render_error(404, 'Page Not Found');
         return;
@@ -110,6 +128,11 @@ function router_dispatch(array $server) {
     // Inject dynamic routing params into global GET scope
     foreach ($params as $key => $val) {
         $_GET[$key] = $val;
+    }
+
+    if ($is_api_route) {
+        require_once $page_file;
+        return;
     }
 
     $is_spa = !empty($server['HTTP_X_SPA']) && $server['HTTP_X_SPA'] === 'true';

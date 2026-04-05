@@ -1,15 +1,17 @@
 <?php
+
 declare(strict_types=1);
 
 /**
  * Procedural controller for Authentication.
  */
-function auth_action_submit_login(array &$state) {
+function auth_action_submit_login(array &$state)
+{
     if (empty($state['email']) || empty($state['password'])) {
         $state['error'] = 'Please enter both email and password.';
         return;
     }
-    
+
     if (auth_attempt($state['guard'], $state['email'], $state['password'])) {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $dest = $_SESSION['auth_intended_url'] ?? ($state['guard'] === 'admin' ? '/admin/dashboard' : '/');
@@ -22,29 +24,32 @@ function auth_action_submit_login(array &$state) {
     }
 }
 
-function auth_action_submit_register(array &$state) {
+function auth_action_submit_register(array &$state)
+{
     if (empty($state['email']) || empty($state['password'])) {
         $state['error'] = 'All fields are required.';
         return;
     }
-    
+
     if (model_find('users', $state['email'], 'email')) {
         $state['error'] = 'Email is already registered. Please log in.';
         return;
     }
-    
+
     $userId = model_create('users', [
         'username' => $state['username'] ?? explode('@', $state['email'])[0],
         'email'    => $state['email'],
         'password' => $state['password'],
     ]);
-    
+
     $user = model_find('users', $userId);
+    unset($user['password']);
     auth_login('user', $user);
     router_redirect('/');
 }
 
-function auth_action_logout(array &$state) {
+function auth_action_logout(array &$state)
+{
     auth_logout('user');
     router_redirect('/', true);
 }
@@ -52,10 +57,14 @@ function auth_action_logout(array &$state) {
 /**
  * Update profile details (username).
  */
-function auth_action_update_profile(array &$state) {
+function auth_action_update_profile(array &$state)
+{
     if (session_status() === PHP_SESSION_NONE) session_start();
     $user = auth_user('user');
-    if (!$user) { $state['error'] = 'Not authenticated.'; return; }
+    if (!$user) {
+        $state['error'] = 'Not authenticated.';
+        return;
+    }
 
     $username = trim($state['username'] ?? '');
     if (strlen($username) < 2) {
@@ -72,10 +81,14 @@ function auth_action_update_profile(array &$state) {
 /**
  * Update password — requires current password verification.
  */
-function auth_action_update_password(array &$state) {
+function auth_action_update_password(array &$state)
+{
     if (session_status() === PHP_SESSION_NONE) session_start();
     $user = auth_user('user');
-    if (!$user) { $state['error'] = 'Not authenticated.'; return; }
+    if (!$user) {
+        $state['error'] = 'Not authenticated.';
+        return;
+    }
 
     $current  = $state['current_password'] ?? '';
     $newPass  = $state['new_password'] ?? '';
@@ -104,10 +117,14 @@ function auth_action_update_password(array &$state) {
 /**
  * Update general app settings (theme, auto_play).
  */
-function auth_action_update_settings(array &$state) {
+function auth_action_update_settings(array &$state)
+{
     if (session_status() === PHP_SESSION_NONE) session_start();
     $user = auth_user('user');
-    if (!$user) { $state['error'] = 'Not authenticated.'; return; }
+    if (!$user) {
+        $state['error'] = 'Not authenticated.';
+        return;
+    }
 
     $theme     = in_array($state['theme'] ?? '', ['dark', 'light']) ? $state['theme'] : 'dark';
     $auto_play = isset($state['auto_play']) ? (int)(bool)$state['auto_play'] : 1;

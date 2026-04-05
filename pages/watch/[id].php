@@ -20,20 +20,21 @@ if (!$anime) {
 }
 
 $title = $anime['title']['english'] ?? $anime['title']['romaji'];
+$cover = $anime['coverImage']['large'] ?? '';
 $seo = ['title' => "Watch $title - Episode $ep | AnimeCinema"];
 
 // Progress Sync Logic
 $userId = auth_check('user') ? auth_user('user')['id'] : null;
 $timestamp = 0;
 if ($userId) {
-    $timestamp = watch_get_episode_timestamp($userId, $id, $ep);
+    $timestamp = watch_get_episode_timestamp($userId, $id, $ep, $title, $cover);
 }
 
 // Player Configuration
 $playerType = env('VID_PLAYER', 'videasy');
 $src = $playerType === 'videasy'
-    ? "https://player.videasy.net/anime/$id/$ep?color=cc97ff&nextEpisode=true&autoplayNextEpisode=true" . ($timestamp > 0 ? "&progress=$timestamp" : "")
-    : "https://vidsrc.cc/v2/embed/anime/$id/$ep/dub?autoPlay=true";
+    ? "https://player.videasy.net/anime/$id/$ep?color=cc97ff&overlay=true" . ($timestamp > 0 ? "&progress=$timestamp" : "")
+    : "https://vidsrc.cc/v2/embed/anime/ani$id/$ep/dub?autoPlay=true";
 
 // Calculate Total Episodes
 $totalEpisodes = $anime['episodes'] ?? 1;
@@ -41,6 +42,7 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
     $totalEpisodes = $anime['nextAiringEpisode']['episode'] - 1;
 }
 ?>
+
 
 <div class="watch-page bg-bg min-h-screen">
 
@@ -56,7 +58,7 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
 
         <!-- Subtle Overlay Info (Top) -->
         <div class="absolute top-0 left-0 w-full p-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-b from-black/80 to-transparent">
-            <div class="flex items-center justify-between pointer-events-none">
+            <div class="hidden items-center justify-between pointer-events-none">
                 <a href="/anime/<?= $id ?>" data-navigate class="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-surface-highest/60 text-white backdrop-blur-md hover:bg-primary hover:text-bg transition-all font-bold text-xs uppercase tracking-widest text-main border border-outline">
                     <span class="material-symbols-outlined text-sm">arrow_back</span>
                     Back to Details
@@ -76,12 +78,24 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
             <div class="lg:col-span-8 space-y-10">
 
                 <header class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <span class="text-primary text-xs font-black uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                            Episode <?= $ep ?>
-                        </span>
-                        <span class="text-muted text-sm font-bold opacity-50">/</span>
-                        <span class="text-muted text-sm font-bold"><?= $totalEpisodes ?> Total</span>
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary text-xs font-black uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+                                Episode <?= $ep ?>
+                            </span>
+                            <span class="text-muted text-sm font-bold opacity-50">/</span>
+                            <span class="text-muted text-sm font-bold"><?= $totalEpisodes ?> Total</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="/anime/<?= $id ?>" data-navigate class="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-surface-highest/60 text-white backdrop-blur-md hover:bg-primary hover:text-bg transition-all font-bold text-xs  tracking-widest text-main border border-outline">
+                                <span class="material-symbols-outlined text-sm">arrow_back</span>
+                                <span class="hidden md:flex">Back</span>
+                            </a>
+                            <a href="" data-navigate class="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-surface-highest/60 text-white backdrop-blur-md hover:bg-primary hover:text-bg transition-all font-bold text-xs  tracking-widest text-main border border-outline">
+                                <span class="material-symbols-outlined text-sm">refresh</span>
+                                <span class="hidden md:flex">Reload</span>
+                            </a>
+                        </div>
                     </div>
                     <h1 class="text-4xl md:text-5xl font-headline font-black tracking-tightest">
                         <?= htmlspecialchars($title) ?>
@@ -90,15 +104,16 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
 
                 <!-- Navigation Controls -->
                 <div class="flex items-center gap-4">
+
                     <?php if ($ep > 1): ?>
-                        <a href="/watch/<?= $id ?>?ep=<?= $ep - 1 ?>" data-navigate class="flex-1 bg-surface-container py-4 rounded-2xl flex items-center justify-center gap-3 border border-outline hover:bg-surface-bright transition-all font-bold group">
+                        <a href="/watch/<?= $id ?>?ep=<?= $ep - 1 ?>" data-navigate class="flex-1 bg-surface-container text-xs px-4 py-2 rounded-full flex items-center justify-center gap-2 border border-outline hover:bg-surface-bright transition-all font-bold group">
                             <span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">chevron_left</span>
                             Previous
                         </a>
                     <?php endif; ?>
 
                     <?php if ($ep < ($totalEpisodes ?: 999)): ?>
-                        <a href="/watch/<?= $id ?>?ep=<?= $ep + 1 ?>" data-navigate class="flex-1 bg-primary text-bg py-4 rounded-2xl flex items-center justify-center gap-3 hover:scale-[1.02] transition-all font-black group">
+                        <a id="nextEpisodeBtn" href="/watch/<?= $id ?>?ep=<?= $ep + 1 ?>" data-navigate class="flex-1 bg-primary text-bg text-xs px-4 py-2 rounded-full flex items-center justify-center gap-2 hover:scale-[1.02] transition-all font-black group">
                             Next Episode
                             <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
                         </a>
@@ -145,7 +160,7 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
     </div>
 </div>
 
-<script>
+<!-- <script>
     // Progress Sync Bridge (Unified for V2)
     (function() {
         if (window._watchSync) window.removeEventListener("message", window._watchSync);
@@ -153,10 +168,18 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
         window._watchSync = function(event) {
             try {
                 let payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-                let timestamp = Math.floor(payload.timestamp || 0);
-                let progress = Math.floor(payload.progress || 0);
+                let type = payload.type;
+
+                if (type === 'PLAYER_EVENT') {
+                    let real_data = payload.data
+                    let timestamp = Math.floor(real_data.timestamp || 0);
+                    let progress = Math.floor(real_data.progress || 0);
+                }
+
 
                 if (timestamp > 0 && <?= $userId ?: 'null' ?>) {
+
+
                     // Send to our procedural action endpoint
                     fetch('/api/watch/sync', {
                         method: 'POST',
@@ -178,4 +201,12 @@ if (!$anime['episodes'] && !empty($anime['nextAiringEpisode']['episode'])) {
 
         window.addEventListener("message", window._watchSync);
     })();
-</script>
+</script> -->
+<?php if ($playerType === 'videasy'): ?>
+    <?= component_render('watch_sync', [
+        'anime_id' => $id,
+        'episode' => $ep,
+        'anime_title' => $title,
+        'anime_cover' => $anime['coverImage']['large'] ?? ''
+    ]) ?>
+<?php endif; ?>

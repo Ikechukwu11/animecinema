@@ -33,6 +33,10 @@ function db(string $connection = 'default'): PDO
                 if (!file_exists($dir)) mkdir($dir, 0777, true);
             }
             $pdo = new PDO('sqlite:' . $path);
+            // 🔥 CRITICAL SETTINGS (DO NOT SKIP)
+            $pdo->exec("PRAGMA journal_mode=WAL;");
+            $pdo->exec("PRAGMA synchronous=NORMAL;");
+            $pdo->exec("PRAGMA busy_timeout = 5000;");
         } elseif ($driver === 'mysql' || $driver === 'pgsql') {
             $host = $config['host'] ?? '127.0.0.1';
             $port = $config['port'] ?? ($driver === 'mysql' ? '3306' : '5432');

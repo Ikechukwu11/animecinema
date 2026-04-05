@@ -72,16 +72,16 @@ function anime_filter_skeleton(array $state)
             <div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary-dim/20 rounded-full blur opacity-25 group-focus-within:opacity-100 transition duration-1000"></div>
             <div class="relative flex items-center bg-surface-highest rounded-full p-2 pr-4 shadow-2xl border border-outline">
                 <span class="material-symbols-outlined ml-4 text-muted">search</span>
-                <input class="w-full bg-transparent border-none focus:ring-0 text-lg px-4 text-main placeholder-muted" 
-                       placeholder="Search for titles, directors, or studios..." 
-                       type="text" 
-                       disabled>
+                <input class="w-full bg-transparent border-none focus:ring-0 text-lg px-4 text-main placeholder-muted"
+                    placeholder="Search for titles"
+                    type="text"
+                    disabled>
                 <div class="bg-surface-bright p-3 rounded-full">
                     <span class="material-symbols-outlined text-primary">tune</span>
                 </div>
             </div>
         </div>
-        
+
         <div class="flex flex-wrap gap-2 justify-center mb-12">
             <?php foreach (array_slice($genres, 0, 8) as $genre): ?>
                 <div class="px-5 py-2 rounded-full bg-surface-container text-muted text-sm font-medium border border-outline animate-pulse">
@@ -101,9 +101,9 @@ function show_pagination(int $page, int $lastPage)
 ?>
     <div class="flex justify-center gap-3 items-center mt-12 mb-8">
         <button type="button"
-                data-click="paginate" data-args="[<?= $page - 1 ?>]"
-                <?= $page <= 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-surface-bright"' ?>
-                class="bg-surface-container text-main px-6 py-2.5 rounded-xl border border-outline font-bold text-sm transition-all flex items-center gap-2">
+            data-click="paginate" data-args="[<?= $page - 1 ?>]"
+            <?= $page <= 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-surface-bright"' ?>
+            class="bg-surface-container text-main px-6 py-2.5 rounded-xl border border-outline font-bold text-sm transition-all flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">arrow_back_ios</span>
             Prev
         </button>
@@ -113,9 +113,9 @@ function show_pagination(int $page, int $lastPage)
         </span>
 
         <button type="button"
-                data-click="paginate" data-args="[<?= $page + 1 ?>]"
-                <?= $page >= $lastPage ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-surface-bright"' ?>
-                class="bg-surface-container text-main px-6 py-2.5 rounded-xl border border-outline font-bold text-sm transition-all flex items-center gap-2">
+            data-click="paginate" data-args="[<?= $page + 1 ?>]"
+            <?= $page >= $lastPage ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-surface-bright"' ?>
+            class="bg-surface-container text-main px-6 py-2.5 rounded-xl border border-outline font-bold text-sm transition-all flex items-center gap-2">
             Next
             <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
         </button>
@@ -146,13 +146,13 @@ function anime_filter_render(array $state)
             <div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary-dim/20 rounded-full blur opacity-25 group-focus-within:opacity-100 transition duration-1000"></div>
             <div class="relative flex items-center bg-surface-highest rounded-full p-2 pr-4 shadow-2xl border border-outline">
                 <span class="material-symbols-outlined ml-4 text-muted">search</span>
-                <input class="w-full bg-transparent border-none focus:ring-0 text-lg px-4 text-main placeholder-muted" 
-                       placeholder="Search for titles, directors, or studios..." 
-                       type="text" 
-                       data-model="search" 
-                       data-input-debounce.500ms="search" 
-                       value="<?= htmlspecialchars($state['search']) ?>">
-                
+                <input class="w-full bg-transparent border-none focus:ring-0 text-lg px-4 text-main placeholder-muted"
+                    placeholder="Search for titles, directors, or studios..."
+                    type="text"
+                    data-model="search"
+                    data-input-debounce.500ms="search"
+                    value="<?= htmlspecialchars($state['search']) ?>">
+
                 <?php if (!empty($state['search']) || !empty($state['genre'])): ?>
                     <button type="button" data-click="reset" class="mr-2 text-muted hover:text-error transition-colors">
                         <span class="material-symbols-outlined">close</span>
@@ -166,13 +166,13 @@ function anime_filter_render(array $state)
         </div>
 
         <div class="flex flex-wrap gap-3 justify-center">
-            <button data-click="filter" data-model="genre" data-value="" 
-                    class="px-5 py-2 rounded-full text-sm font-bold transition-all border <?= empty($state['genre']) ? 'bg-primary text-bg border-primary' : 'bg-surface-container text-muted border-outline hover:text-primary' ?>">
+            <button data-click="filter" data-model="genre" data-value=""
+                class="px-5 py-2 rounded-full text-sm font-bold transition-all border <?= empty($state['genre']) ? 'bg-primary text-bg border-primary' : 'bg-surface-container text-muted border-outline hover:text-primary' ?>">
                 All Trends
             </button>
             <?php foreach (array_slice($genres, 0, 10) as $genre): ?>
-                <button data-click="filter" data-model="genre" data-value="<?= $genre ?>" 
-                        class="px-5 py-2 rounded-full text-sm font-bold transition-all border <?= $state['genre'] === $genre ? 'bg-primary text-bg border-primary' : 'bg-surface-container text-muted border-outline hover:text-primary' ?>">
+                <button data-click="filter" data-model="genre" data-value="<?= $genre ?>"
+                    class="px-5 py-2 rounded-full text-sm font-bold transition-all border <?= $state['genre'] === $genre ? 'bg-primary text-bg border-primary' : 'bg-surface-container text-muted border-outline hover:text-primary' ?>">
                     <?= $genre ?>
                 </button>
             <?php endforeach; ?>
@@ -199,16 +199,16 @@ function anime_filter_render(array $state)
                 <?php foreach ($results as $anime): ?>
                     <a href="/anime/<?= $anime['id'] ?>" data-navigate class="group block">
                         <div class="aspect-[2/3] rounded-xl overflow-hidden bg-surface-highest mb-3 relative card">
-                            <img src="<?= htmlspecialchars($anime['coverImage']['large']) ?>" 
-                                 alt="Poster" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            
+                            <img src="<?= htmlspecialchars($anime['coverImage']['large']) ?>"
+                                alt="Poster"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
                             <?php if (isset($anime['averageScore'])): ?>
                                 <div class="absolute top-2 right-2 bg-bg/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary border border-outline">
                                     <?= $anime['averageScore'] ?>%
                                 </div>
                             <?php endif; ?>
-                            
+
                             <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         </div>
                         <h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">
