@@ -14,6 +14,8 @@ import com.nativephp.mobile.bridge.PHPBridge
 import com.nativephp.mobile.bridge.PHPQueueWorker
 import com.nativephp.mobile.bridge.LaravelEnvironment
 import com.nativephp.mobile.bridge.registerBridgeFunctions
+import com.google.gson.JsonParser
+import com.google.gson.JsonObject
 import com.nativephp.mobile.network.WebViewManager
 import android.view.ViewGroup
 import android.webkit.WebView
@@ -79,6 +81,9 @@ class MainActivity : FragmentActivity(), WebViewProvider {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         instance = this
+
+        // Initialize Native UI State (loads theme from Secure Storage & syncs cookies)
+        NativeUIState.init(this)
 
         // Android 15 edge-to-edge compatibility fix
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -177,9 +182,7 @@ class MainActivity : FragmentActivity(), WebViewProvider {
         }
 
         // Reconfigure status bar on theme change
-        if ((newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK) != 0) {
-            configureStatusBar()
-        }
+        configureStatusBar()
     }
 
     /**
@@ -193,46 +196,34 @@ class MainActivity : FragmentActivity(), WebViewProvider {
     @Suppress("DEPRECATION")
     private fun configureStatusBar() {
         val windowInsetsController = WindowInsetsControllerCompat(window, window.decorView)
+        val statusBarData = NativeUIState.statusBarData.value
+        val style = statusBarData?.style ?: statusBarStyle // Use dynamic style or fallback to build-time default
 
         // Make status bar and navigation bar transparent for edge-to-edge
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         window.navigationBarColor = android.graphics.Color.TRANSPARENT
 
-        when (statusBarStyle) {
+        when (style) {
             "auto" -> {
                 // Auto-detect from system theme
                 val isSystemDarkMode = (resources.configuration.uiMode and
                     Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
-                // Light status/nav bars (dark icons) for light theme
-                // Dark status/nav bars (light icons) for dark theme
                 windowInsetsController.isAppearanceLightStatusBars = !isSystemDarkMode
                 windowInsetsController.isAppearanceLightNavigationBars = !isSystemDarkMode
-
-                Log.d("StatusBar", "🎨 System bars style: auto (system ${if (isSystemDarkMode) "dark" else "light"} mode)")
-                Log.d("StatusBar", "🎨 Using ${if (!isSystemDarkMode) "dark" else "light"} icons with transparent background")
+                Log.d("StatusBar", "🎨 Style: auto (detecting icons for ${if (isSystemDarkMode) "dark" else "light"} mode)")
             }
             "light" -> {
-                // Light/white icons (for dark backgrounds)
+                // Light icons (for dark backgrounds)
                 windowInsetsController.isAppearanceLightStatusBars = false
                 windowInsetsController.isAppearanceLightNavigationBars = false
-
-                Log.d("StatusBar", "🎨 System bars style: light (white icons with transparent background)")
+                Log.d("StatusBar", "🎨 Style: light (white icons)")
             }
             "dark" -> {
                 // Dark icons (for light backgrounds)
                 windowInsetsController.isAppearanceLightStatusBars = true
                 windowInsetsController.isAppearanceLightNavigationBars = true
-
-                Log.d("StatusBar", "🎨 System bars style: dark (dark icons with transparent background)")
-            }
-            else -> {
-                Log.w("StatusBar", "⚠️ Unknown status bar style: $statusBarStyle, defaulting to auto")
-                // Default to auto
-                val isSystemDarkMode = (resources.configuration.uiMode and
-                    Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-                windowInsetsController.isAppearanceLightStatusBars = !isSystemDarkMode
-                windowInsetsController.isAppearanceLightNavigationBars = !isSystemDarkMode
+                Log.d("StatusBar", "🎨 Style: dark (dark icons)")
             }
         }
     }
@@ -823,8 +814,29 @@ class MainActivity : FragmentActivity(), WebViewProvider {
      */
     @Composable
     private fun MainScreen() {
+        // Observe status bar data to trigger recomposition/reconfiguration
+        val statusBarData by NativeUIState.statusBarData
+        
+        // Update system bar style whenever the state changes
+        SideEffect {
+            configureStatusBar()
+        }
+
         Box(Modifier.fillMaxSize()) {
-            // Side drawer wraps the main content (correct ModalNavigationDrawer usage)
+            // Simulated Status Bar Background (Edge-to-Edge aware)
+            val statusBarColor = statusBarData?.color?.let { 
+                try { Color(android.graphics.Color.parseColor(it)) } catch (e: Exception) { null }
+            } ?: Color.Transparent
+
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .windowInsetsTopHeight(WindowInsets.statusBars)
+                    .background(statusBarColor)
+                    .align(Alignment.TopCenter)
+            )
+
+            // Side drawer wraps the main content
             SideDrawerContent(
                 content = {
                     // Get FAB position from state
@@ -1012,6 +1024,43 @@ class MainActivity : FragmentActivity(), WebViewProvider {
     }
 
     inner class AndroidBridge {
+        @android.webkit.JavascriptInterface
+        fun updateUI(json: String) {
+            Log.d("AndroidBridge", "🎨 updateUI called from JavaScript")
+            runOnUiThread {
+                try {
+                    NativeUIState.updateFromJson(json)
+                    Log.d("AndroidBridge", "✅ Native UI updated successfully from JS")
+                } catch (e: Exception) {
+                    Log.e("AndroidBridge", "❌ Failed to update Native UI from JS: ${e.message}")
+                }
+            }
+        }
+
+        @android.webkit.JavascriptInterface
+        fun toggleTheme() {
+            runOnUiThread {
+                Log.d("AndroidBridge", "🌓 toggleTheme called from JavaScript")
+                NativeUIState.toggleTheme(this@MainActivity)
+            }
+        }
+
+        @android.webkit.JavascriptInterface
+        fun setBrandConfig(config: String) {
+            runOnUiThread {
+                try {
+                    val root = JsonParser.parseString(config).asJsonObject
+                    // Create a pseudo-wrapper to match updateFromJson expected state
+                    val wrapper = JsonObject()
+                    wrapper.add("theme_config", root)
+                    NativeUIState.updateFromJson(wrapper)
+                    Log.d("AndroidBridge", "🎨 Brand config synced from bridge")
+                } catch (e: Exception) {
+                    Log.e("AndroidBridge", "❌ Failed to sync brand config: ${e.message}")
+                }
+            }
+        }
+
         @android.webkit.JavascriptInterface
         fun openDrawer() {
             Log.d("AndroidBridge", "🖱️ openDrawer() called from JavaScript")

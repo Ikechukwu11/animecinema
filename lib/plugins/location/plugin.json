@@ -1,0 +1,19 @@
+{
+    "name": "location",
+    "description": "Device geolocation access",
+    "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+    ],
+    "bridge": {
+        "kotlin_namespace": "com.nativephp.location",
+        "functions": [
+            "Geolocation.GetCurrentPosition",
+            "Geolocation.CheckPermissions",
+            "Geolocation.RequestPermissions"
+        ]
+    },
+    "dependencies": [
+        "com.google.android.gms:play-services-location:21.0.1"
+    ]
+}

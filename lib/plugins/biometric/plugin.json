@@ -1,0 +1,16 @@
+{
+    "name": "biometric",
+    "description": "Biometric authentication (Face ID, Fingerprint)",
+    "permissions": [
+        "android.permission.USE_BIOMETRIC"
+    ],
+    "dependencies": [
+        "androidx.biometric:biometric:1.1.0"
+    ],
+    "bridge": {
+        "kotlin_namespace": "com.nativephp.biometric",
+        "functions": [
+            "Biometric.Prompt"
+        ]
+    }
+}

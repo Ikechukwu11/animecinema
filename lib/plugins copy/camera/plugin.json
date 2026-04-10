@@ -1,0 +1,15 @@
+{
+    "name": "camera",
+    "description": "Camera capture, video recording, and gallery media picker",
+    "permissions": [
+        "android.permission.CAMERA"
+    ],
+    "bridge": {
+        "kotlin_namespace": "com.nativephp.camera",
+        "functions": [
+            "Camera.GetPhoto",
+            "Camera.RecordVideo",
+            "Camera.PickMedia"
+        ]
+    }
+}

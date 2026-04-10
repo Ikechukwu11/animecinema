@@ -370,6 +370,11 @@ class WebViewManager(
                 dispatch: function(eventName, payload) {
                     const cbs = listeners[eventName] || [];
                     cbs.forEach(cb => cb(payload, eventName));
+                    
+                    // Unified event bus propagation
+                    if (window.SPA && typeof window.SPA.dispatch === "function") {
+                        window.SPA.dispatch(eventName, payload);
+                    }
                 }
             };
 

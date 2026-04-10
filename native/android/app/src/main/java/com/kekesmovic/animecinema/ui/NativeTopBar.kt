@@ -12,6 +12,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.fragment.app.FragmentActivity
+import com.kekesmovic.animecinema.utils.NativeActionCoordinator
 import kotlinx.coroutines.launch
 
 private const val TAG = "NativeTopBar"
@@ -45,7 +47,7 @@ fun NativeTopBar(
     val showOverflowMenu = remember { mutableStateOf(false) }
 
     TopAppBar(
-        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
+        windowInsets = WindowInsets.statusBars,
         title = {
             Column {
                 Text(
@@ -86,6 +88,37 @@ fun NativeTopBar(
                 IconButton(
                     onClick = {
                         Log.d(TAG, "⚡ Action clicked: ${action.label ?: action.id}")
+                        
+                        // 1. Handle Direct Native Actions
+                        if (action.id == "theme_toggle_btn") {
+                            val payloadObj = action.payload?.asJsonObject
+                            val overrideBg = try {
+                                payloadObj?.get("bg")?.asString
+                            } catch (e: Exception) { null }
+
+                            // Synchronize brand config if provided in payload
+                            try {
+                                payloadObj?.get("config")?.asJsonObject?.let { config ->
+                                    val wrapper = com.google.gson.JsonObject()
+                                    wrapper.add("theme_config", config)
+                                    NativeUIState.updateFromJson(wrapper)
+                                }
+                            } catch (e: Exception) {
+                                Log.e(TAG, "Failed to sync config from payload: ${e.message}")
+                            }
+
+                            Log.d(TAG, "Theme toggle clicked, context: $context, overrideBg: $overrideBg")
+                            NativeUIState.toggleTheme(context, overrideBg = overrideBg)
+                        }
+
+                        // 2. Handle Event Dispatching
+                        action.event?.let { eventName ->
+                            Log.d(TAG, "📢 Dispatching native event to WebView: $eventName")
+                            val payloadJson = action.payload?.toString() ?: "{}"
+                            NativeActionCoordinator.dispatchEvent(context as androidx.fragment.app.FragmentActivity, eventName, payloadJson)
+                        }
+
+                        // 2. Handle Navigation
                         action.url?.let { url ->
                             if (isExternalUrl(url)) {
                                 Log.d(TAG, "🌐 Opening external URL in browser: $url")

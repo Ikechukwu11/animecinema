@@ -2,8 +2,18 @@
 
 declare(strict_types=1);
 $user = auth_check('user') ? auth_user('user') : null;
-$theme = $_COOKIE['theme'] ?? 'dark ';
-$theme_color = $theme == 'dark' ? '#cc97ff' : '#7c3aed';
+$theme = $_COOKIE['theme'] ?? 'dark';
+$theme = trim($theme);
+$brand_config = [
+    'dark' => ['color' => '#cc97ff', 'status_bar_style' => 'light'],
+    'light' => ['color' => '#7c3aed', 'status_bar_style' => 'dark']
+];
+$theme_color = $brand_config[$theme]['color'] ?? $brand_config['dark']['color'];
+
+if (is_native_mobile()) {
+    native_ui_theme_config($brand_config['dark'], $brand_config['light']);
+}
+
 $jsengine = env('USE_WIRE_ENGINE') === 'true' ? 'wire' : 'spa';
 
 // Initials Logic
@@ -22,7 +32,7 @@ if ($user) {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="<?= htmlspecialchars($theme_color) ?>">
     <title><?= htmlspecialchars($seo['title'] ?? 'AnimeCinema') ?></title>
     <link rel="manifest" href="/manifest.json">
@@ -47,7 +57,9 @@ if ($user) {
     </style>
 </head>
 
-<body class="bg-bg text-on-surface font-body selection:bg-primary/30">
+<body class="bg-bg text-on-surface font-body selection:bg-primary/30 nativephp-safe-area">
+    <!-- <div class="nativephp-safe-area-bg fixed top-0 left-0 w-full pl-[var(--inset-left)] pr-[var(--inset-right)]" style="background-color: <?= $theme_color ?>; height: 40px; z-index: 9999;">
+    </div> -->
     <!-- <div id="spa-progress"></div>
     <div id="spa-spinner">
         <div class="spinner-icon"></div>
@@ -58,31 +70,16 @@ if ($user) {
         'user' => $user,
         'theme' => $theme,
         'theme_color' => $theme_color,
+        'brand_config' => $brand_config,
         'initials' => $initials
     ]) ?>
 
-    <script shadow>
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme') || 'dark';
-            const next = current === 'dark' ? 'light' : 'dark';
-            const themeColor = next === 'dark' ? '#cc97ff' : '#7c3aed';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            document.cookie = `theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColor);
-        }
-
-        // Sync theme immediately to prevent flash
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-    </script>
 
     <main id="spa-root" class="main-content mb-20">
         <?= $content ?>
     </main>
 
-    <?php if (is_native_mobile() !== '4'): ?>
+    <?php if (!is_native_mobile()): ?>
         <footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-surface-container-low/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
             <a href="/" data-navigate class="flex flex-col items-center justify-center text-primary scale-110 transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
@@ -120,7 +117,87 @@ if ($user) {
     <?php endif; ?>
 
     <script src="/assets/js/<?= $jsengine ?>.js"></script>
+    <script shadow>
+        function updateWebTheme(theme, overrideColor = null) {
+            theme = theme.trim();
+            const config = <?= json_encode($brand_config) ?>;
+            const html = document.documentElement;
+            // Priority: payload override -> brand config -> fallback
+            const themeColor = overrideColor || config[theme]?.color || '#000000';
 
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+
+            // Update meta theme color
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', themeColor);
+
+            // Update top bar safe-area background
+            const safeArea = document.querySelector('.nativephp-safe-area-bg');
+            if (safeArea) safeArea.style.backgroundColor = themeColor;
+
+            console.log('🌐 Web Theme updated to:', theme, 'with color:', themeColor);
+
+            // Sync full brand config to Native Bridge for persistent optimistic updates
+            if (typeof window.AndroidBridge !== 'undefined' && typeof window.AndroidBridge.setBrandConfig === 'function') {
+                window.AndroidBridge.setBrandConfig(JSON.stringify(config));
+            }
+        }
+
+        function toggleTheme() {
+            // Priority 1: Native Toggle (Direct Hardware Sync)
+            if (typeof window.AndroidBridge !== 'undefined' && typeof window.AndroidBridge.toggleTheme === 'function') {
+                window.AndroidBridge.toggleTheme();
+                return;
+            }
+
+            // Fallback: Web-only toggle logic
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            updateWebTheme(next);
+        }
+
+        // Listen for Theme Changes from Native UI (Source of Truth)
+        function registerThemeEvents() {
+            console.log('🔄 Registering theme synchronization listeners...');
+
+            // Direct Native Bridge listener
+            if (window.Native) {
+                window.Native.on('theme:changed', (payload) => {
+                    console.log('🌓 Native Bridge: Theme changed:', payload);
+                    updateWebTheme(payload.theme, payload.bg);
+                });
+                // REMOVED redundant theme:toggle listener that caused loops
+            }
+
+            // Global SPA Bus listener (using DOM events to avoid timing issues)
+            window.addEventListener('spa:theme:changed', (e) => {
+                console.log('🌓 SPA Bus: Theme changed:', e.detail);
+                updateWebTheme(e.detail.theme, e.detail.bg);
+            });
+        }
+
+        registerThemeEvents();
+
+        // SPA Lifecycle Listeners (for centralized feedback)
+        window.addEventListener('spa:navigating', (e) => {
+            console.log('🚀 SPA Navigating to:', e.detail.url);
+        });
+
+        window.addEventListener('spa:navigated', (e) => {
+            console.log('✅ SPA Navigated to:', e.detail.url);
+            // Re-init layout components if needed
+        });
+
+        window.addEventListener('spa:loaded', (e) => {
+            console.log('🏁 SPA Initial Load:', e.detail.url);
+        });
+
+        // Sync theme immediately to prevent flash
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
 </body>
 
 </html>

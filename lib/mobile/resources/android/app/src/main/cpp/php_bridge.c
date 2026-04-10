@@ -87,7 +87,8 @@ static void setup_embed_module(void) {
                                    "implicit_flush=0\n"
                                    "display_errors=1\n"
                                    "error_reporting=E_ALL\n";
-    php_embed_module.header_handler = android_header_handler;
+    // Do NOT override header_handler. It causes SAPI to drop headers like Set-Cookie
+    // and causes null-pointer dereferences on header_remove().
 }
 
 // Safe shutdown: block all signals to prevent mutex access after TSRM destruction
@@ -252,7 +253,6 @@ char* run_php_request(const char* scriptPath, const char* method, const char* ur
         pthread_mutex_unlock(&g_php_request_mutex);
         return strdup("HTTP/1.1 500 Internal Server Error\r\nContent-Type: text/plain\r\n\r\nPHP init failed.");
     }
-    sapi_module.header_handler = android_header_handler;
     php_initialized = 1;
 
     // Per-request setup and execution
@@ -338,7 +338,6 @@ JNIEXPORT jint JNICALL native_persistent_boot(JNIEnv *env, jobject thiz, jstring
         pthread_mutex_unlock(&g_php_request_mutex);
         return -1;
     }
-    sapi_module.header_handler = android_header_handler;
     php_initialized = 1;
 
     // Execute the persistent bootstrap script (boots Laravel, stores kernel globally)
@@ -524,19 +523,8 @@ JNIEXPORT jstring JNICALL native_persistent_dispatch(
         "        }\n"
         "    }\n"
         "\n"
-        "    $__response = \\Native\\Mobile\\Runtime::dispatch(\n"
-        "        \\Illuminate\\Http\\Request::capture()\n"
-        "    );\n"
-        "    $__code = $__response->getStatusCode();\n"
-        "    $__status = \\Symfony\\Component\\HttpFoundation\\Response::$statusTexts[$__code] ?? 'OK';\n"
-        "    echo \"HTTP/1.1 {$__code} {$__status}\\r\\n\";\n"
-        "    foreach ($__response->headers->all() as $__name => $__values) {\n"
-        "        foreach ($__values as $__value) {\n"
-        "            echo \"{$__name}: {$__value}\\r\\n\";\n"
-        "        }\n"
-        "    }\n"
-        "    echo \"\\r\\n\";\n"
-        "    $__response->sendContent();\n"
+        "\n"
+        "    native_persistent_dispatch();\n"
         "} catch (\\Throwable $e) {\n"
         "    echo \"HTTP/1.1 500 Internal Server Error\\r\\n\";\n"
         "    echo \"Content-Type: text/plain\\r\\n\\r\\n\";\n"
@@ -587,7 +575,7 @@ JNIEXPORT jstring JNICALL native_persistent_artisan(JNIEnv *env, jobject thiz, j
     char eval_code[4096];
     snprintf(eval_code, sizeof(eval_code),
         "try {\n"
-        "    echo \\Native\\Mobile\\Runtime::artisan('%s');\n"
+        "    echo native_persistent_artisan('%s');\n"
         "} catch (\\Throwable $e) {\n"
         "    echo 'Artisan error: ' . $e->getMessage();\n"
         "}\n",
@@ -624,7 +612,7 @@ JNIEXPORT void JNICALL native_persistent_shutdown(JNIEnv *env, jobject thiz) {
 
     // Call Runtime::shutdown() to let PHP clean up
     zend_first_try {
-        zend_eval_string("\\Native\\Mobile\\Runtime::shutdown();", NULL, "persistent_shutdown");
+        zend_eval_string("native_persistent_shutdown();", NULL, "persistent_shutdown");
     } zend_end_try();
 
     safe_php_embed_shutdown();
@@ -708,7 +696,7 @@ JNIEXPORT jstring JNICALL native_run_artisan_command(JNIEnv *env, jobject thiz, 
     php_initialized = 1;
 
     char artisanPath[1024];
-    snprintf(artisanPath, sizeof(artisanPath), "%s/../artisan.php", cLaravelPath);
+    snprintf(artisanPath, sizeof(artisanPath), "%s/../k", cLaravelPath);
     char basePath[1024];
     snprintf(basePath, sizeof(basePath), "%s/..", cLaravelPath);
     chdir(basePath);

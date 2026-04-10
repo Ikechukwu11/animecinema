@@ -15,13 +15,13 @@ class PHPBridge(private val context: Context) {
     private val phpExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     private val nativePhpScript: String
-        get() = "${getLaravelPath()}/vendor/nativephp/mobile/bootstrap/android/native.php"
+        get() = "${getLaravelPath()}/bootstrap_native.php"
 
     private val persistentBootstrapScript: String
-        get() = "${getLaravelPath()}/vendor/nativephp/mobile/bootstrap/android/persistent.php"
+        get() = "${getLaravelPath()}/bootstrap_mobile.php"
 
     private val workerBootstrapScript: String
-        get() = "${getLaravelPath()}/vendor/nativephp/mobile/bootstrap/android/persistent.php"
+        get() = "${getLaravelPath()}/bootstrap_mobile.php"
 
     external fun nativeExecuteScript(filename: String): String
     external fun nativeSetEnv(name: String, value: String, overwrite: Int): Int
@@ -194,8 +194,8 @@ class PHPBridge(private val context: Context) {
                 "HTTP_X_INERTIA_PARTIAL_DATA",
                 "HTTP_X_INERTIA_PARTIAL_COMPONENT",
                 "HTTP_X_INERTIA_PARTIAL_EXCEPT",
-                "HTTP_SPA",
-                "HTTP_SPA_ACTION"
+                "HTTP_X_SPA",
+                "HTTP_X_SPA_ACTION"
             )
             inertiaEnvVars.forEach { envVar ->
                 nativeSetEnv(envVar, "", 1)
@@ -338,6 +338,11 @@ class PHPBridge(private val context: Context) {
             } catch (e: Exception) {
                 Log.e(TAG, "Error parsing JSON response", e)
             }
+        }
+
+        // If the PHP script already returned an explicitly formatted HTTP response, trust it entirely!
+        if (response.trimStart().startsWith("HTTP/")) {
+            return response
         }
 
         // If it already has headers (check for common header fields)

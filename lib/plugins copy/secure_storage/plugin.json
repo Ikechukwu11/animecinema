@@ -1,0 +1,13 @@
+{
+    "name": "secure_storage",
+    "description": "Secure value storage using Android Keystore/EncryptedSharedPreferences",
+    "permissions": [],
+    "bridge": {
+        "kotlin_namespace": "com.nativephp.secure_storage",
+        "functions": [
+            "SecureStorage.Set",
+            "SecureStorage.Get",
+            "SecureStorage.Delete"
+        ]
+    }
+}

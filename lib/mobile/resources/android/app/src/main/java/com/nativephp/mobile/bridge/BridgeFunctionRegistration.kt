@@ -14,6 +14,9 @@ fun registerBridgeFunctions(activity: FragmentActivity, context: Context) {
 
     registry.register("Edge.Set", EdgeFunctions.Set())
 
+    // Register Integrated Core Functions (Device, Dialog, Browser, Share)
+    com.nativephp.mobile.core.NativeCoreFunctions.registerAll(registry, activity)
+
     // Register plugin bridge functions
     registerPluginBridgeFunctions(activity, context)
 }

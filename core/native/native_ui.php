@@ -5,6 +5,28 @@
  */
 
 $GLOBALS['NATIVE_UI_STATE'] = [];
+$GLOBALS['NATIVE_THEME_CONFIG'] = null;
+
+/**
+ * Sets the dynamic theme configuration (colors, styles) for native optimistic updates.
+ */
+function native_ui_theme_config(array $darkConfig, array $lightConfig) {
+    $GLOBALS['NATIVE_THEME_CONFIG'] = [
+        'dark' => $darkConfig,
+        'light' => $lightConfig
+    ];
+}
+
+/**
+ * Sets the Status Bar configuration (color and icon style).
+ * Style options: 'auto', 'light', 'dark'
+ */
+function native_ui_set_statusbar(string $color, string $style = 'auto') {
+    native_ui_push('status_bar', [
+        'color' => $color,
+        'style' => $style
+    ]);
+}
 
 /**
  * Sets the TopBar configuration.
@@ -108,11 +130,45 @@ function native_ui_flush() {
     }
 
     $payload = [
-        'components' => array_values($GLOBALS['NATIVE_UI_STATE'])
+        'components' => array_values($GLOBALS['NATIVE_UI_STATE']),
+        'theme_config' => $GLOBALS['NATIVE_THEME_CONFIG']
     ];
 
     native_invoke('Edge.Set', $payload);
     
     // Reset state after flushing
     $GLOBALS['NATIVE_UI_STATE'] = [];
+}
+
+/**
+ * Returns the current UI state as a JSON string for bridge updates.
+ */
+function native_ui_get_state(): string {
+    $payload = [
+        'components' => array_values($GLOBALS['NATIVE_UI_STATE']),
+        'theme_config' => $GLOBALS['NATIVE_THEME_CONFIG']
+    ];
+    return json_encode($payload);
+}
+
+/**
+ * Persists the current UI state to a file.
+ */
+function native_ui_save_to_file(string $path): void {
+    file_put_contents($path, native_ui_get_state());
+}
+
+/**
+ * Loads the UI state from a file.
+ */
+function native_ui_load_from_file(string $path): void {
+    if (file_exists($path)) {
+        $json = file_get_contents($path);
+        $data = json_decode($json, true);
+        if (isset($data['components'])) {
+            foreach ($data['components'] as $component) {
+                $GLOBALS['NATIVE_UI_STATE'][$component['type']] = $component;
+            }
+        }
+    }
 }

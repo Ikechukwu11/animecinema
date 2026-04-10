@@ -7,7 +7,7 @@ function navbar_render(array $state)
     $theme_color = $state['theme_color'];
     $initials = $state['initials'];
 
-    if (is_native_mobile() === '4') {
+    if (is_native_mobile()) {
         $bgColor = $state['backgroundColor'] ?? $state['background_color'] ?? $theme_color ?? null;
         $sbColor = $state['statusBarColor'] ?? $state['status_bar_color'] ?? $bgColor;
 
@@ -17,8 +17,22 @@ function navbar_render(array $state)
         }
 
         // 1. Configure Native TopBar
-        /*
+
         native_topbar('AnimeCinema', null, ['background_color' => $bgColor]);
+        
+        // Theme Toggle
+        $next_theme = ($theme === 'dark' || trim($theme) === 'dark') ? 'light' : 'dark';
+        $next_color = $state['brand_config'][$next_theme]['color'] ?? '#ffffff';
+        
+        native_topbar_action(
+            $next_theme === 'light' ? 'light_mode' : 'dark_mode', 
+            'theme_toggle_btn', 
+            ['event' => 'theme:toggle', 'payload' => [
+                'bg' => $next_color,
+                'config' => $state['brand_config']
+            ]]
+        );
+
         native_topbar_action('search', 'search_btn', ['url' => '/anime/browse']);
 
         if ($user) {
@@ -26,7 +40,7 @@ function navbar_render(array $state)
         } else {
             native_topbar_action('login', 'login_btn', ['url' => '/login']);
         }
-        */
+
 
         // 2. Configure Native Sidebar (Drawer)
         $sidebarItems = [
@@ -43,7 +57,7 @@ function navbar_render(array $state)
         }
 
         native_sidebar($sidebarItems, [
-            'gestures_enabled' => true,
+            'gestures_enabled' => false,
             'show_close_button' => true,
             'background_color' => $bgColor
         ]);

@@ -29,6 +29,7 @@ function compile_plugins() {
     }
 
     $permissionsToAdd = [];
+    $dependenciesToAdd = [];
     $bridgeFunctions = [];
     $allBridgeFunctions = []; // For duplicate detection
 
@@ -69,6 +70,11 @@ function compile_plugins() {
                 if (!empty($conf['permissions'])) {
                     $permissionsToAdd = array_unique(array_merge($permissionsToAdd, $conf['permissions']));
                 }
+
+                // Collect dependencies
+                if (!empty($conf['dependencies'])) {
+                    $dependenciesToAdd = array_unique(array_merge($dependenciesToAdd, $conf['dependencies']));
+                }
                 
                 // Collect bridge functions and check for duplicates
                 if (!empty($conf['bridge']['functions'])) {
@@ -84,7 +90,10 @@ function compile_plugins() {
 
                 // Handle Kotlin registration (DYNAMIC NAMESPACE)
                 $targetPluginPackage = $packageName . '.plugins.' . $pluginName;
-                $domain = ucfirst($pluginName);
+                
+                // Convert snake_case to CamelCase for the class name (e.g. secure_storage -> SecureStorageFunctions)
+                $domain = str_replace(' ', '', ucwords(str_replace('_', ' ', $pluginName)));
+                
                 $imports[] = "import {$targetPluginPackage}.{$domain}Functions";
                 
                 if (!empty($conf['bridge']['functions'])) {
@@ -141,6 +150,33 @@ function compile_plugins() {
             }
         }
         file_put_contents($manifestPath, $manifest);
+    }
+
+    // 2b. Inject Dependencies into build.gradle.kts
+    if (!empty($dependenciesToAdd)) {
+        echo "Injecting dependencies into build.gradle.kts...\n";
+        $gradlePath = $androidDir . '/app/build.gradle.kts';
+        if (file_exists($gradlePath)) {
+            $gradle = file_get_contents($gradlePath);
+            $modified = false;
+            foreach ($dependenciesToAdd as $dep) {
+                // Check if already present in any form (implementation, api, etc.)
+                if (!str_contains($gradle, $dep)) {
+                    // Find the dependencies block and append
+                    // Using a simple regex to find the end of dependencies { ... }
+                    $gradle = preg_replace(
+                        '/(dependencies\s*\{)/',
+                        "$1\n    implementation(\"$dep\")",
+                        $gradle
+                    );
+                    echo "  + Added dependency: $dep\n";
+                    $modified = true;
+                }
+            }
+            if ($modified) file_put_contents($gradlePath, $gradle);
+        } else {
+            echo "Warning: build.gradle.kts not found at $gradlePath\n";
+        }
     }
 
     // 3. Update Bridge Registration

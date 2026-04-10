@@ -143,6 +143,14 @@ data class TopBarData(
 )
 
 /**
+ * Status Bar specific data
+ */
+data class StatusBarData(
+    val color: String? = null,
+    val style: String? = "auto" // "light", "dark", "auto"
+)
+
+/**
  * Top bar action as a component (wraps TopBarAction data)
  */
 data class TopBarActionComponent(
@@ -158,7 +166,8 @@ data class TopBarAction(
     val icon: String,
     val label: String? = null,
     val url: String? = null,
-    val event: String? = null
+    val event: String? = null,
+    val payload: JsonElement? = null
 )
 
 /**
@@ -284,6 +293,14 @@ object NativeUIParser {
     fun parseTopBarData(data: JsonElement): TopBarData? {
         return try {
             gson.fromJson(data, TopBarData::class.java)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun parseStatusBarData(data: JsonElement): StatusBarData? {
+        return try {
+            gson.fromJson(data, StatusBarData::class.java)
         } catch (e: Exception) {
             null
         }

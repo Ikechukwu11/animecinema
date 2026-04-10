@@ -12,3 +12,6 @@ if (!is_dir($path)) {
 ini_set('session.save_path', $path);
 
 // The persistent dispatch loop in the bridge handles session_start and router_dispatch.
+
+// Load the procedural runtime dispatcher for NativePHP evaluation
+require_once __DIR__ . '/core/native/persistent.php';

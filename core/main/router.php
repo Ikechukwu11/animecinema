@@ -105,6 +105,20 @@ function router_dispatch(array $server)
         return wire_handle_update();
     }
 
+    // Native Bridge Hardware Events
+    if ($uri === '/_native/api/events' && $server['REQUEST_METHOD'] === 'POST') {
+        $input = file_get_contents('php://input');
+        $payload = json_decode($input, true) ?: [];
+        $event = $payload['event'] ?? 'unknown';
+        $data = $payload['payload'] ?? [];
+        
+        native_event_dispatch($event, $data);
+        
+        header('Content-Type: application/json');
+        echo json_encode(['success' => true]);
+        return;
+    }
+
     if (!empty($server['HTTP_X_SPA_ACTION']) && $server['HTTP_X_SPA_ACTION'] === 'true' && $server['REQUEST_METHOD'] === 'POST') {
         $payload = json_decode(file_get_contents('php://input'), true) ?? [];
         $component_name = $payload['component'] ?? '';
