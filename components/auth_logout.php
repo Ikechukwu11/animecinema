@@ -10,7 +10,7 @@ function auth_logout_state(): array
 function auth_logout_action_submit()
 {
     auth_logout('user');
-    router_redirect('/', true);
+    spa_event('redirect', ['url' => '/', 'replace' => true]);
 }
 
 function auth_logout_render(array $state)

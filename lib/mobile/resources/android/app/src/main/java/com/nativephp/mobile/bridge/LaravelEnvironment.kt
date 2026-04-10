@@ -698,8 +698,11 @@ class LaravelEnvironment(private val context: Context) {
             Log.d(TAG, "✅ SQLite file already exists: ${dbFile.absolutePath}")
         }
 
-        File(appStorageDir, "persisted_data/storage/app/public").mkdirs()
-        // Removed artisan optimizing routines since procedural framework has no artisan
+        File(appStorageDir, "persisted_data/storage/app/public")
+        phpBridge.runArtisanCommand("optimize:clear")
+        phpBridge.runArtisanCommand("storage:unlink")
+        phpBridge.runArtisanCommand("storage:link")
+        phpBridge.runArtisanCommand("migrate --force")
     }
 
     private fun setupDirectories() {
@@ -835,7 +838,12 @@ openssl.cafile="${context.filesDir.absolutePath}/$CACERT_FILE"
     }
 
     private fun generateAndSaveAppKey(file: File): String {
-        val generatedKey = "base64:3a3I14QgnAhKUHROy1bn6A/UpTeELNI2flsl+Ud0bF4="
+        val result = phpBridge.runArtisanCommand("key:generate --show")
+        var generatedKey = result.trim()
+
+        if (!generatedKey.startsWith("base64:")) {
+            generatedKey = "base64:3a3I14QgnAhKUHROy1bn6A/UpTeELNI2flsl+Ud0bF4="
+        }
 
         file.parentFile?.mkdirs()
         file.writeText(generatedKey)

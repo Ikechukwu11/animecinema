@@ -511,13 +511,32 @@ JNIEXPORT jstring JNICALL native_persistent_dispatch(
         "        parse_str($_SERVER['QUERY_STRING'], $_GET);\n"
         "    }\n"
         "\n"
-        "    ob_start();\n"
-        "    router_dispatch($_SERVER);\n"
-        "    $__content = ob_get_clean();\n"
-        "    echo \"HTTP/1.1 200 OK\\r\\n\";\n"
-        "    echo \"Content-Length: \" . strlen($__content) . \"\\r\\n\";\n"
-        "    echo \"Content-Type: text/html\\r\\n\\r\\n\";\n"
-        "    echo $__content;\n"
+        "    // Parse POST body into $_POST for form-urlencoded requests\n"
+        "    // php://input is set up by the C layer but $_POST was cleared above\n"
+        "    if (in_array($_SERVER['REQUEST_METHOD'], ['POST', 'PUT', 'PATCH'])) {\n"
+        "        $__rawInput = file_get_contents('php://input');\n"
+        "        if ($__rawInput !== false && $__rawInput !== '') {\n"
+        "            $__ct = $_SERVER['CONTENT_TYPE'] ?? $_SERVER['HTTP_CONTENT_TYPE'] ?? '';\n"
+        "            if (stripos($__ct, 'application/x-www-form-urlencoded') !== false) {\n"
+        "                parse_str($__rawInput, $_POST);\n"
+        "            }\n"
+        "            $_REQUEST = array_merge($_GET, $_POST, $_COOKIE);\n"
+        "        }\n"
+        "    }\n"
+        "\n"
+        "    $__response = \\Native\\Mobile\\Runtime::dispatch(\n"
+        "        \\Illuminate\\Http\\Request::capture()\n"
+        "    );\n"
+        "    $__code = $__response->getStatusCode();\n"
+        "    $__status = \\Symfony\\Component\\HttpFoundation\\Response::$statusTexts[$__code] ?? 'OK';\n"
+        "    echo \"HTTP/1.1 {$__code} {$__status}\\r\\n\";\n"
+        "    foreach ($__response->headers->all() as $__name => $__values) {\n"
+        "        foreach ($__values as $__value) {\n"
+        "            echo \"{$__name}: {$__value}\\r\\n\";\n"
+        "        }\n"
+        "    }\n"
+        "    echo \"\\r\\n\";\n"
+        "    $__response->sendContent();\n"
         "} catch (\\Throwable $e) {\n"
         "    echo \"HTTP/1.1 500 Internal Server Error\\r\\n\";\n"
         "    echo \"Content-Type: text/plain\\r\\n\\r\\n\";\n"
@@ -568,8 +587,7 @@ JNIEXPORT jstring JNICALL native_persistent_artisan(JNIEnv *env, jobject thiz, j
     char eval_code[4096];
     snprintf(eval_code, sizeof(eval_code),
         "try {\n"
-        "    // Execute CLI commands if we ever port them\n"
-        "    // echo handle_artisan('%s');\n"
+        "    echo \\Native\\Mobile\\Runtime::artisan('%s');\n"
         "} catch (\\Throwable $e) {\n"
         "    echo 'Artisan error: ' . $e->getMessage();\n"
         "}\n",
@@ -604,9 +622,9 @@ JNIEXPORT void JNICALL native_persistent_shutdown(JNIEnv *env, jobject thiz) {
 
     LOGI("persistent_shutdown: shutting down persistent interpreter");
 
-    // Call procedural shutdown to let PHP clean up
+    // Call Runtime::shutdown() to let PHP clean up
     zend_first_try {
-        zend_eval_string("// shutdown hooks", NULL, "persistent_shutdown");
+        zend_eval_string("\\Native\\Mobile\\Runtime::shutdown();", NULL, "persistent_shutdown");
     } zend_end_try();
 
     safe_php_embed_shutdown();

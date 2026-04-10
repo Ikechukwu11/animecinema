@@ -22,7 +22,7 @@ function auth_register_action_submit(array &$state)
 function auth_register_render(array $state)
 {
 ?>
-    <form class="space-y-6" onsubmit="event.preventDefault(); triggerAction(this.closest('[data-component]'), 'submit');">
+    <form class="space-y-6" data-submit="submit">
         <div class="mb-10 text-center">
             <h1 class="text-3xl font-extrabold tracking-tight text-on-surface mb-2 font-headline">Begin the Journey</h1>
             <p class="text-on-surface-variant text-sm font-body">Create your account to unlock cinematic worlds.</p>

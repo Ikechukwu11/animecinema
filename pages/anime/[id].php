@@ -110,8 +110,8 @@ $seo = ['title' => 'AnimeCinema - ' . $title];
 
                     <?= component_render_lazy('anime_episodes', [
                         'anilist_id' => $id,
-                        'mal_id' => $anime['malId'] ?? $id,
-                        'total_episodes' => $anime['episodes'] ?? 0
+                        'mal_id' => $anime['idMal'] ?? $id,
+                        'total_episodes' => $anime['episodes'] ?? $anime['nextAiringEpisode']['episode'] ?? 0
                     ]); ?>
                 </div>
 

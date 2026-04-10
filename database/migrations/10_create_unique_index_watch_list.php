@@ -1,6 +1,6 @@
 
 <?php
-require_once __DIR__ . '/../../core/database.php';
+require_once __DIR__ . '/../../core/main/database.php';
 
 try {
     db('default')->exec("

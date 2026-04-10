@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../core/database.php';
+require_once __DIR__ . '/../../core/main/database.php';
 
 try {
     // Add category to wishlists if not exists
@@ -25,7 +25,6 @@ try {
             echo "Column '$col' might already exist in users.\n";
         }
     }
-
 } catch (Exception $e) {
     echo "Error updating schema: " . $e->getMessage() . "\n";
 }

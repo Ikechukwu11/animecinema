@@ -6,7 +6,7 @@ $seo = ['title' => 'AnimeCinema - Discover the Extraordinary'];
 <div class="home-page pb-24">
     <!-- Spotlight Hero -->
     <?= component_render('home_hero'); ?>
-
+    <?= var_dump($_SESSION); ?>
     <!-- User Horizon (Continue Watching) -->
     <?php if (auth_check('user')): ?>
         <?= component_render('anime_continue_watching'); ?>

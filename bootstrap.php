@@ -7,6 +7,11 @@ require_once __DIR__ . '/core/autoload.php';
 load_env();
 
 // Load entire core procedural logic seamlessly
-load_dir(__DIR__ . '/core');
+// Toggle between SPA method and Wire method based on env
+$engine = env('USE_WIRE_ENGINE') === 'true' ? 'wire' : 'main';
+$jsengine = $engine === 'wire' ? 'wire' : 'spa';
+load_dir(__DIR__ . '/core/' . $engine);
+
+load_files(['core/native/native_simple_boot.php']);
 
 // At this point, auto-loading, helpers, or database connections could be injected here if needed.

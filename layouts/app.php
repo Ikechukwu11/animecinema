@@ -4,6 +4,7 @@ declare(strict_types=1);
 $user = auth_check('user') ? auth_user('user') : null;
 $theme = $_COOKIE['theme'] ?? 'dark ';
 $theme_color = $theme == 'dark' ? '#cc97ff' : '#7c3aed';
+$jsengine = env('USE_WIRE_ENGINE') === 'true' ? 'wire' : 'spa';
 
 // Initials Logic
 $initials = '??';
@@ -17,7 +18,7 @@ if ($user) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="<?= htmlspecialchars($theme) ?>">
+<html lang="en" data-theme="<?= htmlspecialchars($theme) ?>" <?php if (is_native_mobile()): ?>style="margin-top: 40px;" <?php endif; ?>>
 
 <head>
     <meta charset="UTF-8">
@@ -56,6 +57,7 @@ if ($user) {
     <?= component_render('navbar', [
         'user' => $user,
         'theme' => $theme,
+        'theme_color' => $theme_color,
         'initials' => $initials
     ]) ?>
 
@@ -80,51 +82,45 @@ if ($user) {
         <?= $content ?>
     </main>
 
-    <footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-surface-container-low/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-        <a href="/" data-navigate class="flex flex-col items-center justify-center text-primary scale-110 transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
-            Home
-        </a>
-        <a href="/anime/browse" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-            <span class="material-symbols-outlined">search</span>
-            Browse
-        </a>
-        <?php if ($user): ?>
-            <a href="/watchlist" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-                <span class="material-symbols-outlined">bookmark</span>
-                Watchlist
+    <?php if (is_native_mobile() !== '4'): ?>
+        <footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-surface-container-low/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+            <a href="/" data-navigate class="flex flex-col items-center justify-center text-primary scale-110 transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                Home
             </a>
+            <a href="/anime/browse" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                <span class="material-symbols-outlined">search</span>
+                Browse
+            </a>
+            <?php if ($user): ?>
+                <a href="/watchlist" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                    <span class="material-symbols-outlined">bookmark</span>
+                    Watchlist
+                </a>
 
-            <a href="/history" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-                <span class="material-symbols-outlined">history</span>
-                History
-            </a>
-            <a href="/profile" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-                <span class="material-symbols-outlined">person</span>
-                Profile
-            </a>
-        <?php else: ?>
-            <a href="/login" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-                <span class="material-symbols-outlined">login</span>
-                Login
-            </a>
-            <a href="/register" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
-                <span class="material-symbols-outlined">person_add</span>
-                Register
-            </a>
-        <?php endif ?>
-    </footer>
+                <a href="/history" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                    <span class="material-symbols-outlined">history</span>
+                    History
+                </a>
+                <a href="/profile" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                    <span class="material-symbols-outlined">person</span>
+                    Profile
+                </a>
+            <?php else: ?>
+                <a href="/login" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                    <span class="material-symbols-outlined">login</span>
+                    Login
+                </a>
+                <a href="/register" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+                    <span class="material-symbols-outlined">person_add</span>
+                    Register
+                </a>
+            <?php endif ?>
+        </footer>
+    <?php endif; ?>
 
-    <script src="/assets/js/spa.js"></script>
-    <!-- <script shadow>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(reg => console.log('SW Registered', reg))
-                    .catch(err => console.log('SW Failed', err));
-            });
-        }
-    </script> -->
+    <script src="/assets/js/<?= $jsengine ?>.js"></script>
+
 </body>
 
 </html>

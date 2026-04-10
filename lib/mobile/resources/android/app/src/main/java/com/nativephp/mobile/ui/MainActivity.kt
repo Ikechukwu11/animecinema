@@ -261,8 +261,8 @@ class MainActivity : FragmentActivity(), WebViewProvider {
                 if (booted) {
                     Log.d("LaravelInit", "Persistent runtime booted in ${bootTime}ms — requests will skip init/shutdown")
 
-                    // For procedural app, we don't start the Laravel queue worker
-                    // queueWorker = PHPQueueWorker(phpBridge).also { it.start() }
+                    // Start background queue worker after persistent runtime is ready
+                    queueWorker = PHPQueueWorker(phpBridge).also { it.start() }
                 } else {
                     Log.w("LaravelInit", "Persistent runtime boot failed after ${bootTime}ms — falling back to classic mode")
                 }
@@ -443,8 +443,8 @@ class MainActivity : FragmentActivity(), WebViewProvider {
         shouldStopWatcher = true
         hotReloadWatcherThread?.interrupt()
 
-        // For procedural app, we don't have a queue worker
-        // queueWorker?.stop()
+        // Stop background queue worker before persistent runtime shutdown
+        queueWorker?.stop()
 
         // Shutdown persistent runtime before cleanup
         if (phpBridge.isPersistentMode()) {
@@ -804,6 +804,9 @@ class MainActivity : FragmentActivity(), WebViewProvider {
                 if (typeof window.router !== 'undefined' && typeof window.router.visit === 'function') {
                     console.log('[NativePHP] Using Inertia router.visit():', path);
                     window.router.visit(path);
+                } else if (typeof window.navigate !== 'undefined' && typeof window.navigate === 'function') {
+                    console.log('[NativePHP] Using SPA navigate():', path);
+                    window.navigate(path);
                 } else {
                     console.log('[NativePHP] Inertia not available, using location.href');
                     window.location.href = path;

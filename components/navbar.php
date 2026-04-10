@@ -4,7 +4,68 @@ function navbar_render(array $state)
 {
     $user = $state['user'];
     $theme = $state['theme'];
+    $theme_color = $state['theme_color'];
     $initials = $state['initials'];
+
+    if (is_native_mobile() === '4') {
+        $bgColor = $state['backgroundColor'] ?? $state['background_color'] ?? $theme_color ?? null;
+        $sbColor = $state['statusBarColor'] ?? $state['status_bar_color'] ?? $bgColor;
+
+        // 0. Configure Status Bar if color provided
+        if ($sbColor) {
+            native_ui_set_statusbar($sbColor, $theme === 'dark' ? 'light' : 'dark');
+        }
+
+        // 1. Configure Native TopBar
+        /*
+        native_topbar('AnimeCinema', null, ['background_color' => $bgColor]);
+        native_topbar_action('search', 'search_btn', ['url' => '/anime/browse']);
+
+        if ($user) {
+            native_topbar_action('person', 'profile_btn', ['url' => '/profile']);
+        } else {
+            native_topbar_action('login', 'login_btn', ['url' => '/login']);
+        }
+        */
+
+        // 2. Configure Native Sidebar (Drawer)
+        $sidebarItems = [
+            ['label' => 'Home', 'icon' => 'home', 'url' => '/'],
+            ['label' => 'Browse', 'icon' => 'explore', 'url' => '/anime/browse'],
+            ['label' => 'Native Test', 'icon' => 'terminal', 'url' => '/native_test'],
+        ];
+
+        if ($user) {
+            $sidebarItems[] = ['type' => 'side_nav_header', 'label' => 'Account'];
+            $sidebarItems[] = ['label' => 'Watchlist', 'icon' => 'bookmark', 'url' => '/watchlist'];
+            $sidebarItems[] = ['label' => 'History', 'icon' => 'history', 'url' => '/history'];
+            $sidebarItems[] = ['label' => 'Profile', 'icon' => 'person', 'url' => '/profile'];
+        }
+
+        native_sidebar($sidebarItems, [
+            'gestures_enabled' => true,
+            'show_close_button' => true,
+            'background_color' => $bgColor
+        ]);
+
+        // 3. Configure Native BottomBar
+        $bottomItems = [
+            ['label' => 'Home', 'icon' => 'home', 'url' => '/'],
+            ['label' => 'Browse', 'icon' => 'search', 'url' => '/anime/browse'],
+            ['label' => 'Sandbox', 'icon' => 'terminal', 'url' => '/native_test'],
+        ];
+
+        if ($user) {
+            $bottomItems[] = ['label' => 'Watchlist', 'icon' => 'bookmark', 'url' => '/watchlist'];
+            $bottomItems[] = ['label' => 'Profile', 'icon' => 'person', 'url' => '/profile'];
+        } else {
+            $bottomItems[] = ['label' => 'Login', 'icon' => 'login', 'url' => '/login'];
+        }
+
+        native_bottombar($bottomItems, ['background_color' => $bgColor]);
+
+        return; // Suppress HTML navbar on native
+    }
 ?>
     <nav class="w-full sticky top-0 z-50 glass-panel h-20 flex items-center justify-between px-8 transition-all duration-300">
         <div class="flex items-center gap-12">
@@ -76,28 +137,34 @@ function navbar_render(array $state)
                     </div>
 
                     <script>
-                        const btn = document.getElementById('userDropdownBtn');
-                        const menu = document.getElementById('userDropdownMenu');
+                        function initUserDropdown() {
+                            const btn = document.getElementById('userDropdownBtn');
+                            const menu = document.getElementById('userDropdownMenu');
 
-                        // Toggle dropdown on button click
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation(); // prevent click from bubbling to document
-                            menu.classList.toggle('hidden');
-                        });
+                            if (!btn || !menu) return;
 
-                        // Close dropdown when clicking outside
-                        document.addEventListener('click', () => {
-                            if (!menu.classList.contains('hidden')) {
+                            // Prevent duplicate bindings
+                            if (btn.dataset.bound) return;
+                            btn.dataset.bound = "true";
+
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                menu.classList.toggle('hidden');
+                            });
+
+                            document.addEventListener('click', () => {
                                 menu.classList.add('hidden');
-                            }
-                        });
+                            });
 
-                        // Optional: close on Escape key
-                        document.addEventListener('keydown', (e) => {
-                            if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-                                menu.classList.add('hidden');
-                            }
-                        });
+                            document.addEventListener('keydown', (e) => {
+                                if (e.key === 'Escape') {
+                                    menu.classList.add('hidden');
+                                }
+                            });
+                        }
+                        window.addEventListener('DOMContentLoaded', initUserDropdown);
+                        window.addEventListener('wire:loaded', initUserDropdown);
+                        window.addEventListener('wire:navigated', initUserDropdown);
                     </script>
                 </div>
             <?php else: ?>

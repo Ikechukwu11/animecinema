@@ -4,7 +4,8 @@ declare(strict_types=1);
 // Helper ensuring SQLite databases bind physically to the project root unless an explicit absolute bound is invoked!
 $resolveSQLite = function (string $path) {
     if ($path === ':memory:') return $path;
-    if (preg_match('#^[a-zA-Z]:[\\\\/]#', $path) || strpos($path, realpath(__DIR__ . '/../')) === 0) {
+    // Allow Windows absolute paths or Unix absolute paths
+    if (preg_match('#^([a-zA-Z]:[\\\\/]|/)#', $path) || strpos($path, realpath(__DIR__ . '/../')) === 0) {
         return $path;
     }
     return realpath(__DIR__ . '/../') . DIRECTORY_SEPARATOR . ltrim($path, '/\\');

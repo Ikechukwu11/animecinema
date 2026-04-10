@@ -1688,6 +1688,10 @@ h1,
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .grid-cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -1828,10 +1832,6 @@ h1,
   margin-bottom: calc(2rem * var(--tw-space-y-reverse));
 }
 
-.overflow-auto {
-  overflow: auto;
-}
-
 .overflow-hidden {
   overflow: hidden;
 }
@@ -1923,6 +1923,10 @@ h1,
   border-style: none;
 }
 
+.border-blue-500\/20 {
+  border-color: rgb(59 130 246 / 0.2);
+}
+
 .border-error\/20 {
   border-color: rgb(var(--error-rgb) / 0.2);
 }
@@ -1986,6 +1990,14 @@ h1,
   border-color: transparent;
 }
 
+.border-white\/10 {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.border-white\/5 {
+  border-color: rgb(255 255 255 / 0.05);
+}
+
 .border-l-primary {
   --tw-border-opacity: 1;
   border-left-color: rgb(var(--primary-rgb) / var(--tw-border-opacity, 1));
@@ -2012,6 +2024,10 @@ h1,
 
 .bg-black\/40 {
   background-color: rgb(0 0 0 / 0.4);
+}
+
+.bg-blue-900\/20 {
+  background-color: rgb(30 58 138 / 0.2);
 }
 
 .bg-error\/10 {
@@ -2041,6 +2057,10 @@ h1,
 
 .bg-red-500\/10 {
   background-color: rgb(239 68 68 / 0.1);
+}
+
+.bg-red-900\/20 {
+  background-color: rgb(127 29 29 / 0.2);
 }
 
 .bg-secondary-container\/30 {
@@ -2408,6 +2428,10 @@ h1,
   padding-right: 1rem;
 }
 
+.pt-12 {
+  padding-top: 3rem;
+}
+
 .pt-4 {
   padding-top: 1rem;
 }
@@ -2477,6 +2501,10 @@ h1,
   font-size: 20px;
 }
 
+.text-\[8px\] {
+  font-size: 8px;
+}
+
 .text-\[9px\] {
   font-size: 9px;
 }
@@ -2528,6 +2556,10 @@ h1,
 
 .uppercase {
   text-transform: uppercase;
+}
+
+.italic {
+  font-style: italic;
 }
 
 .leading-\[0\.9\] {
@@ -2766,6 +2798,28 @@ h1,
 .outline-none {
   outline: 2px solid transparent;
   outline-offset: 2px;
+}
+
+.ring-2 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.ring-blue-500\/50 {
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+}
+
+.ring-primary\/50 {
+  --tw-ring-color: rgb(var(--primary-rgb) / 0.5);
+}
+
+.ring-red-500\/50 {
+  --tw-ring-color: rgb(239 68 68 / 0.5);
+}
+
+.ring-white\/50 {
+  --tw-ring-color: rgb(255 255 255 / 0.5);
 }
 
 .blur {
@@ -3660,6 +3714,12 @@ h1,
 
 .focus\:ring-offset-bg:focus {
   --tw-ring-offset-color: rgb(var(--bg-rgb) / 1);
+}
+
+.active\:scale-90:active {
+  --tw-scale-x: .9;
+  --tw-scale-y: .9;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
 .active\:scale-95:active {

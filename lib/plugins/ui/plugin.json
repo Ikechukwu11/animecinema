@@ -1,0 +1,10 @@
+{
+    "name": "ui",
+    "description": "Native OS interface controls",
+    "permissions": [],
+    "bridge": {
+        "functions": [
+            "App.SetStatusBar"
+        ]
+    }
+}

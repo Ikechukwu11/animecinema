@@ -173,6 +173,7 @@ function anilist_get_trending(int $page = 1, int $perPage = 24): array
         }
         media (sort: TRENDING_DESC, type: ANIME) {
           id
+          idMal
           title {
             romaji
             english
@@ -206,6 +207,7 @@ function anilist_search(array $filters = [], int $page = 1, int $perPage = 20): 
         }
         media (search: $search, genre: $genre, seasonYear: $year, format: $format, status: $status, type: ANIME, sort: $sort) {
           id
+          idMal
           title {
             english
             romaji
@@ -265,6 +267,10 @@ function anilist_get_details(int $id): ?array
         }
         description
         episodes
+        nextAiringEpisode{
+          episode
+          timeUntilAiring
+        }
         season
         seasonInt
         seasonYear

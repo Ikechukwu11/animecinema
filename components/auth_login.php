@@ -24,7 +24,7 @@ function auth_login_action_submit(array &$state)
 function auth_login_render(array $state)
 {
 ?>
-    <form class="space-y-6" onsubmit="event.preventDefault(); triggerAction(this.closest('[data-component]'), 'submit');">
+    <form class="space-y-6" data-submit="submit">
         <div class="mb-10 text-center lg:text-left">
             <h2 class="text-3xl font-bold text-on-surface mb-2 tracking-tight">Welcome Back</h2>
             <p class="text-on-surface-variant">Please enter your credentials to continue.</p>
