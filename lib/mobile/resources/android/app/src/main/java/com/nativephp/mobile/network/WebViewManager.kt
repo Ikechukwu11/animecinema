@@ -339,6 +339,10 @@ class WebViewManager(
                 super.onPageFinished(view, url)
                 Log.d(TAG, "✅ Page finished loading: $url")
 
+                // Dismiss the splash screen on first page load — content is now painted,
+                // so there is no black frame between splash fade-out and visible content.
+                (context as? MainActivity)?.dismissSplash()
+
                 // Inject safe area insets again to ensure they're set
                 (context as? MainActivity)?.injectSafeAreaInsetsToWebView()
 

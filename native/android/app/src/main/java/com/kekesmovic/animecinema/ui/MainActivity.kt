@@ -68,6 +68,7 @@ class MainActivity : FragmentActivity(), WebViewProvider {
     private var shouldStopWatcher = false
     private var pendingInsets: Insets? = null
     private var showSplash by mutableStateOf(true)
+    private var splashDismissed = false
 
     // Status bar style configuration - replaced during build
     private val statusBarStyle = "REPLACE_STATUS_BAR_STYLE"
@@ -155,8 +156,9 @@ class MainActivity : FragmentActivity(), WebViewProvider {
 
             pendingDeepLink = null
 
-            // Hide splash screen after URL is loaded
-            showSplash = false
+            // NOTE: splash is NOT dismissed here — loadUrl() is async and returns immediately.
+            // The splash will be dismissed in onPageFinished (via dismissSplash()) once the
+            // WebView has actually painted its first frame, eliminating the black screen gap.
 
             // Start hot reload watcher AFTER Laravel environment is initialized
             startHotReloadWatcher()
@@ -715,6 +717,19 @@ class MainActivity : FragmentActivity(), WebViewProvider {
     fun injectSafeAreaInsetsToWebView() {
         pendingInsets?.let {
             injectSafeAreaInsets(it.left, it.top, it.right, it.bottom)
+        }
+    }
+
+    /**
+     * Called by WebViewManager.onPageFinished() on the very first page load.
+     * Dismissing here guarantees the WebView has already painted content before
+     * the splash fades away, eliminating the black-screen gap.
+     */
+    fun dismissSplash() {
+        if (!splashDismissed) {
+            splashDismissed = true
+            showSplash = false
+            Log.d("MainActivity", "🎬 Splash dismissed — first page fully loaded")
         }
     }
 
