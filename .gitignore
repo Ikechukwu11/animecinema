@@ -10,3 +10,4 @@ public/storage/avatars/**
 public/storage/avatarss/**
 lib/vendor/**
 app/storage/*
+*.zip
