@@ -57,12 +57,9 @@ if ($user) {
 </script>
 
     <?= core_assets('css') ?>
+    <link rel="stylesheet" href="/assets/css/fonts.css?ver=<?= asset_version('/assets/css/fonts.css') ?>">
     <?= stack_styles() ?>
     <script src="/assets/js/theme.js?ver=<?= asset_version('/assets/js/theme.js') ?>"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
     <style>
         body {
             transition: background-color 0.4s ease, color 0.4s ease;
@@ -85,35 +82,43 @@ if ($user) {
         <?= $content ?>
     </main>
 
-    <footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-surface-container-low/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-        <a href="/" data-navigate class="flex flex-col items-center justify-center text-primary scale-110 transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+    <footer
+        class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-surface-container-low/90 backdrop-blur-2xl rounded-t-[2rem] border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+        <a href="/" data-navigate
+            class="flex flex-col items-center justify-center text-primary scale-110 transition-all  text-[10px] uppercase tracking-widest gap-1">
             <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
             Home
         </a>
-        <a href="/anime/browse" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+        <a href="/anime/browse" data-navigate
+            class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
             <span class="material-symbols-outlined">search</span>
             Browse
         </a>
         <?php if ($user): ?>
-            <a href="/watchlist" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+            <a href="/watchlist" data-navigate
+                class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined">bookmark</span>
                 Watchlist
             </a>
 
-            <a href="/history" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+            <a href="/history" data-navigate
+                class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined">history</span>
                 History
             </a>
-            <a href="/profile" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+            <a href="/profile" data-navigate
+                class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined">person</span>
                 Profile
             </a>
         <?php else: ?>
-            <a href="/login" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+            <a href="/login" data-navigate
+                class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined">login</span>
                 Login
             </a>
-            <a href="/register" data-navigate class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all font-['Inter'] text-[10px] uppercase tracking-widest gap-1">
+            <a href="/register" data-navigate
+                class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all  text-[10px] uppercase tracking-widest gap-1">
                 <span class="material-symbols-outlined">person_add</span>
                 Register
             </a>
@@ -129,7 +134,7 @@ if ($user) {
         const manifest = JSON.parse(manifestEl.textContent);
 
         // Optional: log for debugging
-        console.log('Inline manifest loaded:', manifest);
+        //console.log('Inline manifest loaded:', manifest);
 
         const blob = new Blob([JSON.stringify(manifest)], {
             type: 'application/json'

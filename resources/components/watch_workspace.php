@@ -93,15 +93,10 @@ function watch_workspace_render(array $state): void
     $availableLanguages = $state['languages'];
     $watchSuffix = '&server=' . urlencode($server) . '&lang=' . urlencode($lang);
     ?>
-    <div id="watch-workspace"
-        class="watch-page bg-bg min-h-screen pb-24"
-        data-anime-id="<?= $id ?>"
-        data-episode="<?= $ep ?>"
-        data-total-episodes="<?= $totalEpisodes ?>"
-        data-anime-title="<?= htmlspecialchars($title) ?>"
-        data-anime-cover="<?= htmlspecialchars($cover) ?>"
-        data-server="<?= htmlspecialchars($server) ?>"
-        data-lang="<?= htmlspecialchars($lang) ?>"
+    <div id="watch-workspace" class="watch-page bg-bg min-h-screen pb-24" data-anime-id="<?= $id ?>"
+        data-episode="<?= $ep ?>" data-total-episodes="<?= $totalEpisodes ?>"
+        data-anime-title="<?= htmlspecialchars($title) ?>" data-anime-cover="<?= htmlspecialchars($cover) ?>"
+        data-server="<?= htmlspecialchars($server) ?>" data-lang="<?= htmlspecialchars($lang) ?>"
         data-is-auth="<?= !empty($state['is_auth']) ? '1' : '0' ?>">
 
         <style>
@@ -121,18 +116,22 @@ function watch_workspace_render(array $state): void
                 transition: all 0.2s ease;
                 cursor: pointer;
             }
+
             .stream-server-btn:hover {
                 border-color: var(--ac-primary, #cc97ff);
                 color: var(--ac-primary, #cc97ff);
             }
+
             .stream-server-btn.is-active {
                 background: var(--ac-primary, #cc97ff);
                 border-color: var(--ac-primary, #cc97ff);
                 color: #0f172a;
             }
+
             #watch-workspace.is-theater .watch-grid {
                 grid-template-columns: 1fr;
             }
+
             #watch-workspace.is-theater #watch-player-container {
                 height: 82vh;
             }
@@ -143,12 +142,10 @@ function watch_workspace_render(array $state): void
 
                 <!-- Left Column: Player + Transport + Info -->
                 <div class="lg:col-span-8 xl:col-span-9 space-y-5">
-                    <section id="watch-player-container" class="relative w-full aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden border border-outline">
-                        <iframe
-                            id="anime-player"
-                            src="<?= htmlspecialchars($src) ?>"
-                            class="absolute inset-0 w-full h-full border-none"
-                            allowfullscreen
+                    <section id="watch-player-container"
+                        class="relative w-full aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden border border-outline">
+                        <iframe id="anime-player" src="<?= htmlspecialchars($src) ?>"
+                            class="absolute inset-0 w-full h-full border-none" allowfullscreen
                             allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
                             referrerpolicy="no-referrer"></iframe>
                     </section>
@@ -162,13 +159,15 @@ function watch_workspace_render(array $state): void
                                     Details
                                 </a>
                                 <?php if ($ep > 1): ?>
-                                    <a id="wp-prev-btn" href="/watch/<?= $id ?>?ep=<?= $ep - 1 ?><?= $watchSuffix ?>" data-navigate class="stream-server-btn" title="Previous Episode (Shift+P)">
+                                    <a id="wp-prev-btn" href="/watch/<?= $id ?>?ep=<?= $ep - 1 ?><?= $watchSuffix ?>"
+                                        data-navigate class="stream-server-btn" title="Previous Episode (Shift+P)">
                                         <span class="material-symbols-outlined text-sm">skip_previous</span>
                                         Prev
                                     </a>
                                 <?php endif; ?>
                                 <?php if ($ep < $totalEpisodes): ?>
-                                    <a id="wp-next-btn" href="/watch/<?= $id ?>?ep=<?= $ep + 1 ?><?= $watchSuffix ?>" data-navigate class="stream-server-btn" title="Next Episode (Shift+N)">
+                                    <a id="wp-next-btn" href="/watch/<?= $id ?>?ep=<?= $ep + 1 ?><?= $watchSuffix ?>"
+                                        data-navigate class="stream-server-btn" title="Next Episode (Shift+N)">
                                         Next
                                         <span class="material-symbols-outlined text-sm">skip_next</span>
                                     </a>
@@ -176,22 +175,26 @@ function watch_workspace_render(array $state): void
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" id="wp-autonext-btn" class="stream-server-btn" title="Auto-play next episode">
+                                <button type="button" id="wp-autonext-btn" class="stream-server-btn"
+                                    title="Auto-play next episode">
                                     <span class="material-symbols-outlined text-sm">autoplay</span>
                                     Auto-Next
                                 </button>
-                                <button type="button" id="wp-reload-btn" class="stream-server-btn" title="Reload Stream (R)">
+                                <button type="button" id="wp-reload-btn" class="stream-server-btn"
+                                    title="Reload Stream (R)">
                                     <span class="material-symbols-outlined text-sm">refresh</span>
                                     Reload
                                 </button>
-                                <button type="button" id="wp-theater-btn" class="stream-server-btn hidden lg:inline-flex" title="Theater Mode (T)">
-                                    <span class="material-symbols-outlined text-sm">wide_screen</span>
+                                <button type="button" id="wp-theater-btn" class="stream-server-btn hidden lg:inline-flex"
+                                    title="Theater Mode (T)">
+                                    <span class="material-symbols-outlined text-sm">width_wide</span>
                                     Theater
                                 </button>
                                 <button type="button" id="wp-fs-btn" class="stream-server-btn" title="Fullscreen (F)">
                                     <span class="material-symbols-outlined text-sm">fullscreen</span>
                                 </button>
-                                <span id="wp-shield-count" class="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-primary/15 text-primary border border-primary/25">
+                                <span id="wp-shield-count"
+                                    class="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-primary/15 text-primary border border-primary/25">
                                     Guard ON
                                 </span>
                             </div>
@@ -201,8 +204,7 @@ function watch_workspace_render(array $state): void
                         <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline">
                             <span class="text-[10px] font-black uppercase tracking-widest text-muted mr-1">Server</span>
                             <?php foreach ($servers as $serverKey => $serverInfo): ?>
-                                <button type="button"
-                                    class="stream-server-btn <?= $serverKey === $server ? 'is-active' : '' ?>"
+                                <button type="button" class="stream-server-btn <?= $serverKey === $server ? 'is-active' : '' ?>"
                                     data-stream-server="<?= htmlspecialchars($serverKey) ?>"
                                     data-stream-src="<?= htmlspecialchars((string) $serverInfo['url']) ?>">
                                     <?= htmlspecialchars($serverInfo['label']) ?>
@@ -228,14 +230,14 @@ function watch_workspace_render(array $state): void
                                 Episode <?= $ep ?> of <?= $totalEpisodes ?>
                             </span>
                             <?= component_render('anime_wishlist_btn', [
-                                'anime_id'    => $id,
+                                'anime_id' => $id,
                                 'anime_title' => $title,
                                 'anime_cover' => $cover,
-                                'mode'        => 'minimal',
+                                'mode' => 'minimal',
                             ]); ?>
                         </div>
                         <h1 class="text-2xl md:text-3xl font-headline font-black tracking-tight">
-                            <?= htmlspecialchars($title) ?><?= $episodeTitle !== '' ? ' — ' . htmlspecialchars($episodeTitle) : '' ?>
+                            <?= htmlspecialchars($title) ?>    <?= $episodeTitle !== '' ? ' — ' . htmlspecialchars($episodeTitle) : '' ?>
                         </h1>
                         <?php if ($episodeOverview !== ''): ?>
                             <p class="text-sm text-muted leading-relaxed"><?= htmlspecialchars($episodeOverview) ?></p>
@@ -244,7 +246,8 @@ function watch_workspace_render(array $state): void
                 </div>
 
                 <!-- Right Column: Range-Paginated Episode Drawer (100/tab, full landscape height) -->
-                <aside class="lg:col-span-4 xl:col-span-3 rounded-2xl border border-outline bg-surface-container p-4 space-y-4 h-[65vh] lg:h-[calc(100vh-5.5rem)] lg:sticky lg:top-4 flex flex-col">
+                <aside
+                    class="lg:col-span-4 xl:col-span-3 rounded-2xl border border-outline bg-surface-container p-4 space-y-4 h-[65vh] lg:h-[calc(100vh-5.5rem)] lg:sticky lg:top-4 flex flex-col">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-headline font-black text-base tracking-tight">Episodes (<?= $totalEpisodes ?>)</h2>
                     </div>
@@ -261,15 +264,13 @@ function watch_workspace_render(array $state): void
                             $epMeta = $episodesMap[$i] ?? null;
                             $epName = trim((string) ($epMeta['title'] ?? ''));
                             $isCurrent = ($i === $ep);
-                        ?>
-                            <a href="/watch/<?= $id ?>?ep=<?= $i ?><?= $watchSuffix ?>"
-                                data-navigate
-                                data-ep-card
-                                data-ep-number="<?= $i ?>"
-                                data-ep-title="<?= htmlspecialchars($epName) ?>"
+                            ?>
+                            <a href="/watch/<?= $id ?>?ep=<?= $i ?><?= $watchSuffix ?>" data-navigate data-ep-card
+                                data-ep-number="<?= $i ?>" data-ep-title="<?= htmlspecialchars($epName) ?>"
                                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-all <?= $isCurrent ? 'bg-primary/20 border-primary text-primary font-bold' : 'bg-surface-highest/40 border-transparent hover:border-outline text-main' ?>">
                                 <span class="text-xs font-black w-8 shrink-0 text-center opacity-80"><?= $i ?></span>
-                                <span class="text-xs truncate flex-1"><?= $epName !== '' ? htmlspecialchars($epName) : "Episode $i" ?></span>
+                                <span
+                                    class="text-xs truncate flex-1"><?= $epName !== '' ? htmlspecialchars($epName) : "Episode $i" ?></span>
                                 <?php if ($isCurrent): ?>
                                     <span class="material-symbols-outlined text-sm">play_arrow</span>
                                 <?php endif; ?>

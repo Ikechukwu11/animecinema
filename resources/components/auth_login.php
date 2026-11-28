@@ -46,7 +46,7 @@ function auth_login_render(array $state)
                     <span class="material-symbols-outlined text-xl">alternate_email</span>
                 </div>
                 <input type="text" data-model="email" value="<?= htmlspecialchars($state['email']) ?>"
-                    class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300"
+                    class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded py-4 pl-12 pr-4 text-primary placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300"
                     placeholder="you@email.com" required>
             </div>
         </div>
@@ -64,7 +64,7 @@ function auth_login_render(array $state)
                     <span class="material-symbols-outlined text-xl">lock</span>
                 </div>
                 <input type="password" data-model="password" value="<?= htmlspecialchars($state['password']) ?>"
-                    class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded py-4 pl-12 pr-12 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300"
+                    class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded py-4 pl-12 pr-12 text-primary placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300"
                     placeholder="••••••••" required>
                 <button
                     class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant hover:text-on-surface transition-colors"

@@ -24,18 +24,18 @@ function home_hero_render(array $state)
     $banner = $anime['bannerImage'] ?? $anime['coverImage']['extraLarge'];
     $description = strip_tags($anime['description'] ?? '');
 ?>
-    <section class="relative h-[870px] w-full overflow-hidden group">
+    <section class="relative h-[500px] md:h-[600px] w-full overflow-hidden group">
         <!-- Background Layer -->
         <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent z-10"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-bg via-bg/20 to-transparent z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/25 to-transparent z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-bg/85 via-bg/20 to-transparent z-10"></div>
             <?php if ($banner): ?>
-                <img src="<?= htmlspecialchars($banner) ?>" class="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-[2s] ease-out opacity-60">
+                <img src="<?= htmlspecialchars($banner) ?>" class="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-[2s] ease-out opacity-85">
             <?php endif; ?>
         </div>
 
         <!-- Content Overlay -->
-        <div class="relative z-20 h-full flex flex-col justify-center px-8 md:px-16 pb-24 max-w-4xl space-y-6">
+        <div class="relative z-20 h-full flex flex-col justify-end px-8 md:px-16 pb-12 md:pb-16 max-w-4xl space-y-5">
             <div class="flex items-center gap-3">
                 <span class="bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-md backdrop-blur-md border border-secondary/20">
                     Trending #1

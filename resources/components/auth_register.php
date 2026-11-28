@@ -42,7 +42,7 @@ function auth_register_render(array $state)
                     class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg group-focus-within:text-primary transition-colors">person</span>
                 <input type="text" id="username" data-model="username"
                     value="<?= htmlspecialchars($state['username'] ?? '') ?>"
-                    class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
+                    class="w-full bg-surface-container-lowest border border-outline-variant text-primary rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
                     placeholder="animecinema" required>
             </div>
         </div>
@@ -54,7 +54,7 @@ function auth_register_render(array $state)
                 <span
                     class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg group-focus-within:text-primary transition-colors">mail</span>
                 <input type="email" id="email" data-model="email" value="<?= htmlspecialchars($state['email']) ?>"
-                    class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
+                    class="w-full bg-surface-container-lowest border border-outline-variant text-primary  rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
                     placeholder="you@email.com" required>
             </div>
         </div>
@@ -67,7 +67,7 @@ function auth_register_render(array $state)
                     class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg group-focus-within:text-primary transition-colors">lock</span>
                 <input type="password" id="password" data-model="password"
                     value="<?= htmlspecialchars($state['password']) ?>"
-                    class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
+                    class="w-full bg-surface-container-lowest border border-outline-variant text-primary  rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
                     placeholder="••••••••" required>
                 <span
                     class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline cursor-pointer hover:text-on-surface"

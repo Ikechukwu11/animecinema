@@ -30,14 +30,14 @@ function anime_trending_bento_render(array $state)
     $ter = $trending[3] ?? null;
     $wide = $trending[4] ?? null;
 ?>
-    <section class="max-w-[1400px] mx-auto px-8 md:px-16 mt-20 mb-20">
+    <section class="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 mb-16">
         <h2 class="font-headline text-3xl font-black tracking-tighter text-on-surface mb-8">Trending This Week</h2>
 
-        <div class="bento-grid h-[900px] md:h-[600px] gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
 
             <!-- Main Feature (2x2) -->
             <?php if ($main): ?>
-                <div class="bento-main relative rounded-[2rem] overflow-hidden group shadow-2xl bg-surface-container">
+                <div class="md:col-span-2 md:row-span-2 min-h-[340px] md:min-h-0 relative rounded-[2rem] overflow-hidden group shadow-2xl bg-surface-container">
                     <a href="/anime/<?= $main['id'] ?>" data-navigate class="absolute inset-0 z-10">
                         <img src="<?= $main['bannerImage'] ?? $main['coverImage']['extraLarge'] ?>"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
@@ -64,7 +64,7 @@ function anime_trending_bento_render(array $state)
 
             <!-- Secondary (1x1) -->
             <?php if ($sec): ?>
-                <div class="relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
+                <div class="min-h-[240px] md:min-h-0 relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
                     <a href="/anime/<?= $sec['id'] ?>" data-navigate class="absolute inset-0 z-10">
                         <img src="<?= $sec['coverImage']['large'] ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
                         <div class="absolute inset-0 bg-black/40"></div>
@@ -81,7 +81,7 @@ function anime_trending_bento_render(array $state)
 
             <!-- Tertiary (1x1) -->
             <?php if ($ter): ?>
-                <div class="relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
+                <div class="min-h-[240px] md:min-h-0 relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
                     <a href="/anime/<?= $ter['id'] ?>" data-navigate class="absolute inset-0 z-10">
                         <img src="<?= $ter['coverImage']['large'] ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
                         <div class="absolute inset-0 bg-black/40"></div>
@@ -98,7 +98,7 @@ function anime_trending_bento_render(array $state)
 
             <!-- Quaternary (Wide 2x1) -->
             <?php if ($wide): ?>
-                <div class="bento-wide relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
+                <div class="md:col-span-2 min-h-[220px] md:min-h-0 relative rounded-[2rem] overflow-hidden group shadow-xl bg-surface-container border border-outline-variant/10">
                     <a href="/anime/<?= $wide['id'] ?>" data-navigate class="absolute inset-0 z-10">
                         <img src="<?= $wide['bannerImage'] ?? $wide['coverImage']['extraLarge'] ?>"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
