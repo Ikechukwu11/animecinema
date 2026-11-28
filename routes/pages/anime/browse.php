@@ -16,5 +16,5 @@ $props = [
 ?>
 
 <?= $hasSearch
-    ? component_render_lazy('browse_page', $props)
-    : component_render('browse_page', $props); ?>
+    ? component_render_lazy('browse', $props)
+    : component_render('browse', $props); ?>

@@ -8,7 +8,7 @@ load_files([
     'app/actions/stream_actions.php',
 ]);
 
-function watch_workspace_state(array $props = []): array
+function watch_state(array $props = []): array
 {
     $id = (int) ($props['anime_id'] ?? 0);
     $ep = max(1, (int) ($props['episode'] ?? 1));
@@ -70,7 +70,7 @@ function watch_workspace_state(array $props = []): array
     ];
 }
 
-function watch_workspace_render(array $state): void
+function watch_render(array $state): void
 {
     if (empty($state['found'])) {
         http_response_code(404);
@@ -229,7 +229,7 @@ function watch_workspace_render(array $state): void
                             <span class="text-xs font-bold uppercase tracking-widest text-primary">
                                 Episode <?= $ep ?> of <?= $totalEpisodes ?>
                             </span>
-                            <?= component_render('anime_wishlist_btn', [
+                            <?= component_render('anime/wishlist_btn', [
                                 'anime_id' => $id,
                                 'anime_title' => $title,
                                 'anime_cover' => $cover,

@@ -33,7 +33,7 @@ return function(array $props) {
                 <button 
                    class="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors"
                    spark:hover="scale(1.02)"
-                   spark:click="call:wishlist_action_update_category,anime_id:<?= $animeId ?>,category:<?= $key ?>,target:[data-status-dropdown='<?= $animeId ?>'],yield:component_render,name:anime_status_select,props:{anime_id:<?= $animeId ?>,status:'<?= $key ?>'}">
+                   spark:click="call:wishlist_action_update_category,anime_id:<?= $animeId ?>,category:<?= $key ?>,target:[data-status-dropdown='<?= $animeId ?>'],yield:component_render,name:anime/status_select,props:{anime_id:<?= $animeId ?>,status:'<?= $key ?>'}">
                     <span class="material-symbols-outlined text-sm <?= $opt['color'] ?>"><?= $opt['icon'] ?></span>
                     <?= $opt['label'] ?>
                 </button>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 load_files(['app/actions/watch_actions.php']);
 
-function history_page_state(array $props = []): array
+function history_state(array $props = []): array
 {
     $lazy = (bool) ($props['lazy'] ?? false);
     $user = auth_user('user');
@@ -15,14 +15,14 @@ function history_page_state(array $props = []): array
     ];
 }
 
-function history_page_action_init(array &$state): void
+function history_action_init(array &$state): void
 {
     $user = auth_user('user');
     $state['history'] = $user ? watch_get_history((int) $user['id'], null, 50) : [];
     $state['lazy'] = false;
 }
 
-function history_page_skeleton(array $state): void
+function history_skeleton(array $state): void
 {
     ?>
     <div class="history-page max-w-[1400px] mx-auto px-6 lg:px-16 py-16">
@@ -43,7 +43,7 @@ function history_page_skeleton(array $state): void
     <?php
 }
 
-function history_page_render(array $state): void
+function history_render(array $state): void
 {
     $history = $state['history'] ?? [];
     ?>
@@ -108,7 +108,7 @@ function history_page_render(array $state): void
                                     class="flex-1 py-2.5 bg-primary text-bg rounded-xl font-black text-[10px] uppercase tracking-widest text-center hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary/20">
                                     Resume
                                 </a>
-                                <?= component_render('anime_remove_btn', ['anime_id' => $item['anime_id'], 'type' => 'history']); ?>
+                                <?= component_render('anime/remove_btn', ['anime_id' => $item['anime_id'], 'type' => 'history']); ?>
                             </div>
                         </div>
                     </div>

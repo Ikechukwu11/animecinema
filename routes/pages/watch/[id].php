@@ -10,7 +10,7 @@ push_script([
 ]);
 ?>
 
-<?= component_render('watch_workspace', [
+<?= component_render('watch', [
     'anime_id' => $id,
     'episode'  => $ep,
     'server'   => $_GET['server'] ?? null,

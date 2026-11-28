@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 load_files(['app/actions/auth_actions.php']);
 
-function profile_page_state(array $props = []): array
+function profile_state(array $props = []): array
 {
     return [
         'tab' => (string) ($props['tab'] ?? 'profile'),
     ];
 }
 
-function profile_page_render(array $state): void
+function profile_render(array $state): void
 {
     $user = auth_user('user');
     $displayName = $user['username'] ?? explode('@', $user['email'])[0];

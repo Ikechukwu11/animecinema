@@ -68,7 +68,7 @@ function navbar_render(array $state)
                             </a>
 
                             <div class="border-t my-1"></div>
-                            <?= component_render('auth_logout', [
+                            <?= component_render('auth/logout', [
                                 'type' => 'navbar'
                             ]) ?>
                         </div>

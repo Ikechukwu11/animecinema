@@ -8,6 +8,7 @@ load_files([
 function auth_register_state(array $props = []): array
 {
     return [
+        'username' => '',
         'email' => '',
         'password' => '',
         'error' => ''
@@ -22,17 +23,16 @@ function auth_register_action_submit(array &$state)
 function auth_register_render(array $state)
 {
     ?>
-    <form class="space-y-6" onsubmit="event.preventDefault(); triggerAction(this.closest('[data-component]'), 'submit');">
+    <form data-submit="submit" data-loading-show=".data-loading-show" class="relative space-y-6">
+        <?php form_loading_overlay('Creating account...'); ?>
+
         <div class="mb-10 text-center">
             <h1 class="text-3xl font-extrabold tracking-tight text-on-surface mb-2 font-headline">Begin the Journey</h1>
             <p class="text-on-surface-variant text-sm font-body">Create your account to unlock cinematic worlds.</p>
         </div>
 
-        <?php if ($state['error']): ?>
-            <div class="auth-error mb-6">
-                <?= htmlspecialchars($state['error']) ?>
-            </div>
-        <?php endif; ?>
+        <?= alert($state['error'] ?? '', 'error') ?>
+        <?= alert($state['success'] ?? '', 'success') ?>
 
         <!-- Username Field -->
         <div class="space-y-2">
@@ -69,20 +69,22 @@ function auth_register_render(array $state)
                     value="<?= htmlspecialchars($state['password']) ?>"
                     class="w-full bg-surface-container-lowest border border-outline-variant text-primary  rounded px-12 py-3.5 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40 font-body"
                     placeholder="••••••••" required>
-                <span
-                    class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline cursor-pointer hover:text-on-surface"
-                    onclick="const i = this.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; this.innerText = i.type === 'password' ? 'visibility' : 'visibility_off';">visibility</span>
+                <button
+                    type="button"
+                    aria-label="Toggle password visibility"
+                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-on-surface transition-colors cursor-pointer"
+                    onclick="const i = this.parentElement.querySelector('input'); const s = this.querySelector('span'); if (i && s) { i.type = i.type === 'password' ? 'text' : 'password'; s.textContent = i.type === 'password' ? 'visibility' : 'visibility_off'; }">
+                    <span class="material-symbols-outlined text-xl">visibility</span>
+                </button>
             </div>
         </div>
 
         <!-- Primary Action -->
         <button type="submit"
-            class="w-full bg-primary hover:bg-primary-dim active:scale-[0.98] text-white font-bold py-4 rounded-full shadow-lg shadow-primary/30 transition-all duration-300 uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+            class="w-full bg-primary hover:bg-primary-dim active:scale-[0.98] text-bg font-bold py-4 rounded-full shadow-lg shadow-primary/30 transition-all duration-300 uppercase tracking-widest text-sm flex items-center justify-center gap-2">
             <span>Create Account</span>
-            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            <?php form_loading_spinner(); ?>
         </button>
-
-        <div data-loading class="loading-text">Registering...</div>
 
         <!-- Secondary Action -->
         <div class="mt-8 text-center">

@@ -59,7 +59,7 @@ function home_hero_render(array $state)
                     <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
                     Watch Now
                 </a>
-                <?= component_render('anime_wishlist_btn', [
+                <?= component_render('anime/wishlist_btn', [
                     'anime_id'    => $anime['id'],
                     'anime_title' => $title,
                     'anime_cover' => $anime['coverImage']['extraLarge'] ?? $banner,

@@ -8,7 +8,7 @@
 function anime_relations_state(array $props = []): array
 {
     /*
-    $edges = $props['anime_relations']['edges'] ?? [];
+    $edges = $props['anime/relations']['edges'] ?? [];
 
     if (!$edges) {
         return ['results' => []];
@@ -97,7 +97,7 @@ function anime_relations_state(array $props = []): array
 
     return ['results' => $results];
     */
-    return ['results' => $props['anime_relations']['edges']];
+    return ['results' => $props['anime/relations']['edges']];
 }
 
 /**

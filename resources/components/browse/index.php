@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 load_files(['app/actions/anilist_actions.php', 'app/actions/wishlist_actions.php']);
 
-function browse_page_state(array $props = []): array
+function browse_state(array $props = []): array
 {
     $filters = [
         'q'      => $props['q'] ?? null,
@@ -27,19 +27,19 @@ function browse_page_state(array $props = []): array
     ];
 
     if (!$lazy) {
-        browse_page_load_data($state);
+        browse_load_data($state);
     }
 
     return $state;
 }
 
-function browse_page_action_init(array &$state): void
+function browse_action_init(array &$state): void
 {
-    browse_page_load_data($state);
+    browse_load_data($state);
     $state['lazy'] = false;
 }
 
-function browse_page_load_data(array &$state): void
+function browse_load_data(array &$state): void
 {
     $filters = $state['filters'] ?? [];
     $page = max(1, (int) ($state['page'] ?? 1));
@@ -68,7 +68,7 @@ function browse_page_load_data(array &$state): void
     }
 }
 
-function browse_page_skeleton(array $state): void
+function browse_skeleton(array $state): void
 {
     ?>
     <div class="browse-page pb-32 max-w-[1400px] mx-auto px-8 md:px-16 py-12 space-y-10">
@@ -86,7 +86,7 @@ function browse_page_skeleton(array $state): void
     <?php
 }
 
-function browse_page_render(array $state): void
+function browse_render(array $state): void
 {
     $filters = $state['filters'] ?? [];
     $page = (int) ($state['page'] ?? 1);
@@ -157,7 +157,7 @@ function browse_page_render(array $state): void
                                 </div>
                             </a>
                             <div class="absolute top-4 right-4 z-20">
-                                <?= component_render('anime_wishlist_btn', [
+                                <?= component_render('anime/wishlist_btn', [
                                     'anime_id'    => $anime['id'],
                                     'anime_title' => $anime['title']['english'] ?? $anime['title']['romaji'] ?? '',
                                     'anime_cover' => $anime['coverImage']['large'] ?? '',
@@ -207,7 +207,7 @@ function browse_page_render(array $state): void
                                 </div>
                             </a>
                             <div class="absolute top-2 right-2 z-20">
-                                <?= component_render('anime_wishlist_btn', [
+                                <?= component_render('anime/wishlist_btn', [
                                     'anime_id'    => $anime['id'],
                                     'anime_title' => $anime['title']['english'] ?? $anime['title']['romaji'] ?? '',
                                     'anime_cover' => $anime['coverImage']['large'] ?? '',

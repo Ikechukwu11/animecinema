@@ -54,7 +54,7 @@ if (auth_check('user')) {
                         class="text-3xl font-black text-glow bg-gradient-to-r from-primary to-primary-dim bg-clip-text text-transparent font-black tracking-tighter text-primary font-headline">AnimeCinema</span>
                 </div>
 
-                <?= component_render('auth_register'); ?>
+                <?= component_render('auth/register'); ?>
             </div>
         </div>
     </div>

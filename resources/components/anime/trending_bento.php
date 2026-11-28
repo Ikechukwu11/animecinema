@@ -56,7 +56,7 @@ function anime_trending_bento_render(array $state)
                     </a>
 
                     <div class="absolute top-4 right-4 z-20">
-                        <?= component_render('anime_wishlist_btn', ['anime_id' => $main['id'], 'anime_title' => $main['title']['english'] ?? $main['title']['romaji'], 'anime_cover' => $main['coverImage']['extraLarge'] ?? '', 'mode' => 'card']); ?>
+                        <?= component_render('anime/wishlist_btn', ['anime_id' => $main['id'], 'anime_title' => $main['title']['english'] ?? $main['title']['romaji'], 'anime_cover' => $main['coverImage']['extraLarge'] ?? '', 'mode' => 'card']); ?>
                     </div>
 
                 </div>
@@ -74,7 +74,7 @@ function anime_trending_bento_render(array $state)
                         </div>
                     </a>
                     <div class="absolute top-4 right-4 z-20">
-                        <?= component_render('anime_wishlist_btn', ['anime_id' => $sec['id'], 'anime_title' => $sec['title']['english'] ?? $sec['title']['romaji'], 'anime_cover' => $sec['coverImage']['large'] ?? '', 'mode' => 'card']); ?>
+                        <?= component_render('anime/wishlist_btn', ['anime_id' => $sec['id'], 'anime_title' => $sec['title']['english'] ?? $sec['title']['romaji'], 'anime_cover' => $sec['coverImage']['large'] ?? '', 'mode' => 'card']); ?>
                     </div>
                 </div>
             <?php endif; ?>
@@ -91,7 +91,7 @@ function anime_trending_bento_render(array $state)
                         </div>
                     </a>
                     <div class="absolute top-4 right-4 z-20">
-                        <?= component_render('anime_wishlist_btn', ['anime_id' => $ter['id'], 'anime_title' => $ter['title']['english'] ?? $ter['title']['romaji'], 'anime_cover' => $ter['coverImage']['large'] ?? '', 'mode' => 'card']); ?>
+                        <?= component_render('anime/wishlist_btn', ['anime_id' => $ter['id'], 'anime_title' => $ter['title']['english'] ?? $ter['title']['romaji'], 'anime_cover' => $ter['coverImage']['large'] ?? '', 'mode' => 'card']); ?>
                     </div>
                 </div>
             <?php endif; ?>
@@ -113,7 +113,7 @@ function anime_trending_bento_render(array $state)
                         </div>
                     </a>
                     <div class="absolute top-4 right-4 z-20">
-                        <?= component_render('anime_wishlist_btn', ['anime_id' => $wide['id'], 'anime_title' => $wide['title']['english'] ?? $wide['title']['romaji'], 'anime_cover' => $wide['bannerImage'] ?? $wide['coverImage']['extraLarge'] ?? '', 'mode' => 'card']); ?>
+                        <?= component_render('anime/wishlist_btn', ['anime_id' => $wide['id'], 'anime_title' => $wide['title']['english'] ?? $wide['title']['romaji'], 'anime_cover' => $wide['bannerImage'] ?? $wide['coverImage']['extraLarge'] ?? '', 'mode' => 'card']); ?>
                     </div>
                 </div>
             <?php endif; ?>

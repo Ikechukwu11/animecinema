@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 load_files(['app/actions/wishlist_actions.php']);
 
-function watchlist_page_state(array $props = []): array
+function watchlist_state(array $props = []): array
 {
     $lazy = (bool) ($props['lazy'] ?? false);
     $category = (string) ($props['tab'] ?? ($_GET['tab'] ?? 'plan_to_watch'));
@@ -17,7 +17,7 @@ function watchlist_page_state(array $props = []): array
     ];
 }
 
-function watchlist_page_action_init(array &$state): void
+function watchlist_action_init(array &$state): void
 {
     $user = auth_user('user');
     $category = (string) ($state['tab'] ?? 'plan_to_watch');
@@ -25,7 +25,7 @@ function watchlist_page_action_init(array &$state): void
     $state['lazy'] = false;
 }
 
-function watchlist_page_skeleton(array $state): void
+function watchlist_skeleton(array $state): void
 {
     ?>
     <div class="watchlist-page max-w-[1400px] mx-auto px-6 lg:px-16 py-16">
@@ -43,7 +43,7 @@ function watchlist_page_skeleton(array $state): void
     <?php
 }
 
-function watchlist_page_render(array $state): void
+function watchlist_render(array $state): void
 {
     $currentCategory = (string) ($state['tab'] ?? 'plan_to_watch');
     $items = $state['items'] ?? [];
@@ -100,8 +100,8 @@ function watchlist_page_render(array $state): void
                         <div class="p-5 flex flex-col flex-1 gap-4">
                             <h3 class="font-bold text-sm line-clamp-2 min-h-[40px] group-hover:text-primary transition-colors"><?= htmlspecialchars($item['title']) ?></h3>
                             <div class="mt-auto flex items-center justify-between gap-2">
-                                <?= component_render('anime_status_select', ['anime_id' => $item['anime_id'], 'status' => $item['category']]); ?>
-                                <?= component_render('anime_remove_btn', ['anime_id' => $item['anime_id'], 'type' => 'watchlist']); ?>
+                                <?= component_render('anime/status_select', ['anime_id' => $item['anime_id'], 'status' => $item['category']]); ?>
+                                <?= component_render('anime/remove_btn', ['anime_id' => $item['anime_id'], 'type' => 'watchlist']); ?>
                             </div>
                         </div>
                     </div>

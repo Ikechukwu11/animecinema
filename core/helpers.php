@@ -251,17 +251,61 @@ if (!function_exists('alert')) {
 }
 
 if (!function_exists('form_loading_overlay')) {
-    function form_loading_overlay(string $label = 'Processing request'): void
-    {
+    function form_loading_overlay(
+        string $label = 'Processing request',
+        string $bg = '',
+        string $text = ''
+    ): void {
         $label = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
+        $bg = trim($bg);
+        $text = trim($text);
+
+        $isStyle = static fn(string $val): bool => $val !== ''
+            && (str_starts_with($val, '#')
+                || str_starts_with($val, 'rgb')
+                || str_starts_with($val, 'hsl')
+                || str_starts_with($val, 'var(')
+                || str_contains($val, ':'));
+
+        $bgClass = 'bg-white/90';
+        $bgStyle = 'background: rgba(255,255,255,0);';
+        if ($bg !== '') {
+            if ($isStyle($bg)) {
+                $bgClass = '';
+                $bgStyle = str_contains($bg, ':')
+                    ? rtrim($bg, ';') . ';'
+                    : 'background: ' . htmlspecialchars($bg, ENT_QUOTES, 'UTF-8') . ';';
+            } else {
+                $bgClass = htmlspecialchars($bg, ENT_QUOTES, 'UTF-8');
+                $bgStyle = '';
+            }
+        }
+
+        $svgTextClass = 'text-primary';
+        $labelTextClass = 'text-primary';
+        $textStyle = '';
+        if ($text !== '') {
+            if ($isStyle($text)) {
+                $svgTextClass = '';
+                $labelTextClass = '';
+                $textStyle = str_contains($text, ':')
+                    ? rtrim($text, ';') . ';'
+                    : 'color: ' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . ';';
+            } else {
+                $safeText = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+                $svgTextClass = $safeText;
+                $labelTextClass = $safeText;
+            }
+        }
 
         echo <<<HTML
         <div
-            class="data-loading-show form-loading-overlay absolute inset-0 bg-white/70 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center gap-2"
-            style="display: none; background: rgba(255,255,255,0.4); backdrop-filter: blur(1px);"
+            class="data-loading-show form-loading-overlay absolute inset-0 {$bgClass} backdrop-blur-[2px] z-10 flex flex-col items-center justify-center gap-2"
+            style="display: none; {$bgStyle} backdrop-filter: blur(1px);"
         >
             <svg
-                class="w-6 h-6 animate-spin text-slate-800"
+                class="w-8 h-8 animate-spin {$svgTextClass}"
+                style="{$textStyle}"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
@@ -281,7 +325,7 @@ if (!function_exists('form_loading_overlay')) {
                 />
             </svg>
 
-            <span class="text-sm text-slate-600">
+            <span class="text-md {$labelTextClass}" style="{$textStyle}">
                 {$label}
             </span>
         </div>

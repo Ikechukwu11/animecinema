@@ -3,4 +3,4 @@ $layout = 'app';
 $seo = ['title' => 'AnimeCinema - Discover the Extraordinary'];
 ?>
 
-<?= component_render('home_page'); ?>
+<?= component_render('home'); ?>

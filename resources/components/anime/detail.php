@@ -7,7 +7,7 @@ load_files([
     'app/actions/wishlist_actions.php',
 ]);
 
-function anime_detail_page_state(array $props = []): array
+function anime_detail_state(array $props = []): array
 {
     $id = (int) ($props['anime_id'] ?? 0);
     $anime = anilist_get_complete_details($id);
@@ -26,7 +26,7 @@ function anime_detail_page_state(array $props = []): array
     ];
 }
 
-function anime_detail_page_render(array $state): void
+function anime_detail_render(array $state): void
 {
     $id = (int) ($state['anime_id'] ?? 0);
     $anime = $state['anime'] ?? null;
@@ -79,7 +79,7 @@ function anime_detail_page_render(array $state): void
                             Stream Now
                         </a>
 
-                        <?= component_render('anime_wishlist_btn', [
+                        <?= component_render('anime/wishlist_btn', [
                             'anime_id'    => $id,
                             'anime_title' => $title,
                             'anime_cover' => $anime['coverImage']['extraLarge'] ?? $banner,
@@ -110,7 +110,7 @@ function anime_detail_page_render(array $state): void
                             <?php endif; ?>
                         </div>
 
-                        <?= component_render_lazy('anime_episodes', [
+                        <?= component_render_lazy('anime/episodes', [
                             'anilist_id'     => $id,
                             'mal_id'         => $anime['mal_id'] ?? $id,
                             'total_episodes' => $anime['episodes'] ?? 0,
@@ -151,7 +151,7 @@ function anime_detail_page_render(array $state): void
                     </div>
 
                     <?php if (!empty($anime['relations']['edges'])): ?>
-                        <?= component_render('anime_relations', ['relations' => $anime['relations']['edges']]); ?>
+                        <?= component_render('anime/relations', ['relations' => $anime['relations']['edges']]); ?>
                     <?php endif; ?>
                 </div>
             </div>

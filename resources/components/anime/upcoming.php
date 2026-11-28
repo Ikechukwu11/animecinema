@@ -1,35 +1,35 @@
 <?php
 load_files(['app/actions/anilist_actions.php', 'app/actions/wishlist_actions.php']);
-function anime_popular_state(array $props = [])
+function anime_upcoming_state(array $props = [])
 {
-    if (!empty($props['popular'])) {
+    if (!empty($props['upcoming'])) {
         return [
-            'popular' => $props['popular'],
+            'upcoming' => $props['upcoming'],
             'lazy' => false
         ];
     }
 
     if ($props['lazy'] ?? false) {
-        return ['popular' => [], 'lazy' => true];
+        return ['upcoming' => [], 'lazy' => true];
     }
 
-    $popular = anilist_get_popular(1, 24);
-    shuffle($popular);
+    $upcoming = anilist_get_upcoming(1, 24);
+    shuffle($upcoming);
     return [
-        'popular' => $popular,
+        'upcoming' => $upcoming,
         'lazy' => false
     ];
 }
 
-function anime_popular_action_init(array &$state)
+function anime_upcoming_action_init(array &$state)
 {
-    $popular = anilist_get_popular(1, 24);
-    shuffle($popular);
-    $state['popular'] = $popular;
+    $upcoming = anilist_get_upcoming(1, 24);
+    shuffle($upcoming);
+    $state['upcoming'] = $upcoming;
     $state['lazy'] = false;
 }
 
-function anime_popular_skeleton(array $state)
+function anime_upcoming_skeleton(array $state)
 {
 ?>
     <section class="mb-12">
@@ -46,20 +46,20 @@ function anime_popular_skeleton(array $state)
 <?php
 }
 
-function anime_popular_render(array $state)
+function anime_upcoming_render(array $state)
 {
-    $popular = $state['popular'] ?? [];
+    $upcoming = $state['upcoming'] ?? [];
 ?>
     <section class="mb-12">
         <div class="flex justify-between items-end mb-8">
             <div>
-                <h2 class="font-headline text-2xl font-bold">Popular Now</h2>
-                <p class="text-muted text-sm mt-1">What the community is watching</p>
+                <h2 class="font-headline text-2xl font-bold">Highly Anticipated</h2>
+                <p class="text-muted text-sm mt-1">Don't miss the next big thing</p>
             </div>
             <a href="/anime/browse" data-navigate class="text-primary text-sm font-semibold hover:underline">See All</a>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-            <?php foreach ($popular as $anime): ?>
+            <?php foreach ($upcoming as $anime): ?>
                 <div class="group block relative card-container" data-anime-id="<?= $anime['id'] ?>">
                     <a href="/anime/<?= $anime['id'] ?>" data-navigate class="block">
                         <div class="aspect-[2/3] rounded-xl overflow-hidden bg-surface-highest mb-3 relative card">
@@ -67,9 +67,9 @@ function anime_popular_render(array $state)
                                 alt="Poster"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             
-                            <!-- Score -->
+                            <!-- Year Badge Bottom -->
                             <div class="absolute bottom-2 left-2 bg-bg/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary border border-outline opacity-0 group-hover:opacity-100 transition-opacity">
-                                <?= $anime['averageScore'] ?>%
+                                <?= $anime['seasonYear'] ?? 'UPCOMING' ?>
                             </div>
 
                             <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
@@ -79,9 +79,9 @@ function anime_popular_render(array $state)
                         </h4>
                     </a>
                     
-                    <!-- Wishlist -->
+                    <!-- Wishlist Trigger -->
                     <div class="absolute top-2 right-2 z-20">
-                        <?= component_render('anime_wishlist_btn', [
+                        <?= component_render('anime/wishlist_btn', [
                             'anime_id'    => $anime['id'],
                             'anime_title' => $anime['title']['english'] ?? $anime['title']['romaji'],
                             'anime_cover' => $anime['coverImage']['large'] ?? '',
