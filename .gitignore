@@ -1,17 +1,3 @@
-/.env
-.env
-/errors.log
-*.sqlite
-*.db
-database/*.sqlite
-database/db.sqlite
-storage/*
-public/storage/avatars/*
-*.zip
-errors.txt
-errors.txt
-native
-
 .env
 *.sqlite**
 *.log**
@@ -23,31 +9,4 @@ native
 public/storage/avatars/**
 public/storage/avatarss/**
 lib/vendor/**
-
-# Local-only data dumps (PII) and scratch files
-/local/
-test*.json
-stderr
-sync.log
-
-# Backups / dead code that must never be re-committed
-/core_bk/
-*.bak.php
-/public/assets/js copy/
-/public/storage/templates-2/
-/public/storage/templates - bkp/
-public/issues.txt
-/.env
-.env
-/errors.log
-*.sqlite
-*.db
-database/*.sqlite
-database/db.sqlite
-storage/*
-public/storage/avatars/*
-*.zip
-errors.txt
-errors.txt
-native/*
-android-bin/*
+app/storage/*
