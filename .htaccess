@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Stop processing if already in the /public directory
+    RewriteRule ^public/ - [L]
+
+    # Rewrite everything else to the public/ directory
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

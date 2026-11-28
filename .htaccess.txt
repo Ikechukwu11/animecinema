@@ -1,0 +1,19 @@
+options -indexes
+#RewriteEngine On
+#RewriteRule ^(.*)$ public/$1 [L]
+RewriteEngine On
+#RewriteRule ^ public/ [L]
+# Stop processing if already in the /public directory
+RewriteRule ^(.*)$ public/$1 [L]
+RewriteRule ^public/ - [L]
+
+# Static resources if they exist
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule (.+) public/$1 [L]
+
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+
+# Route all other requests
+RewriteRule (.*) public/index.php
