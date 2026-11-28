@@ -14,16 +14,31 @@ $filters = [
     'sort' => isset($_GET['sort']) ? [$_GET['sort']] : ['POPULARITY_DESC']
 ];
 
-$page = (int)($_GET['page'] ?? 1);
+$page = max(1, (int)($_GET['page'] ?? 1));
+$hasActiveSearch = !empty($filters['q']) || !empty($filters['genre']) || !empty($filters['year']) || !empty($filters['format']);
 
-// 2. Fetch Data
-// Trending for Bento (Always top trending if no active search)
-$trending_bento = anilist_get_trending(1, 4)['media'] ?? [];
+// 2. Fetch Data — reuse cached home recommendations unless an actual search/filter is active
+if (!$hasActiveSearch && $page === 1) {
+    $bundle = anilist_get_home_bundle(12);
+    $trending_bento = array_slice($bundle['trending'] ?? [], 0, 4);
 
-// Search Results
-$search_data = anilist_search($filters, $page, 30);
-$results = $search_data['media'] ?? [];
-$page_info = $search_data['pageInfo'] ?? ['lastPage' => 1];
+    // Merge cached popular + topRated + trending (deduplicated) for instant zero-query Browse
+    $seen = [];
+    $results = [];
+    foreach (array_merge($bundle['popular'] ?? [], $bundle['topRated'] ?? [], $bundle['trending'] ?? []) as $item) {
+        $aid = (int) ($item['id'] ?? 0);
+        if ($aid > 0 && !isset($seen[$aid])) {
+            $seen[$aid] = true;
+            $results[] = $item;
+        }
+    }
+    $page_info = ['currentPage' => 1, 'lastPage' => 1, 'hasNextPage' => false];
+} else {
+    $trending_bento = [];
+    $search_data = anilist_search($filters, $page, 30);
+    $results = $search_data['media'] ?? [];
+    $page_info = $search_data['pageInfo'] ?? ['lastPage' => 1];
+}
 
 // 3. UI Helpers
 $genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror', 'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Avant Garde', 'Award Winning', 'Shounen', 'Shoujo', 'Seinen', 'Josei'];

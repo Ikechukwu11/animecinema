@@ -78,9 +78,7 @@ function anime_episodes_load_page(array &$state, int $page): void
     $state['page'] = max(1, $page);
     $state['loading'] = false;
     $state['error'] = '';
-    $state['episodes'] = anime_episodes_light(
-        array_slice($all, 0, $state['page'] * $state['per_page'])
-    );
+    $state['episodes'] = anime_episodes_light($all);
 }
 
 /**
@@ -134,17 +132,48 @@ function anime_episodes_render(array $state): void
         <?php return;
     endif;
     ?>
-    <div class="space-y-6">
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
-            <?php foreach ($episodes as $episode): ?>
-                <?php
-                $number = (int) $episode['number'];
-                $title = $episode['title'] !== '' ? $episode['title'] : ('Episode ' . $number);
-                $runtime = (int) ($episode['runtime'] ?? 0);
-                ?>
-                <a href="/watch/<?= (int) $state['anilist_id'] ?>?ep=<?= $number ?>"
-                    data-navigate
-                    class="group block rounded-xl overflow-hidden border border-outline bg-surface-container hover:border-primary transition-colors">
+    <div class="space-y-4" data-details-episodes>
+        <!-- Search & 100-per-tab Range Controls -->
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <input type="search"
+                data-dep-search
+                placeholder="Search episode # or title..."
+                class="w-full sm:max-w-xs px-4 py-2 rounded-xl bg-surface-highest border border-outline text-xs text-main placeholder:text-muted outline-none focus:border-primary" />
+
+            <?php if ($total > 100): ?>
+                <div class="flex flex-wrap gap-1.5" data-dep-ranges>
+                    <?php
+                    $numRanges = (int) ceil($total / 100);
+                    for ($r = 0; $r < $numRanges; $r++):
+                        $rStart = $r * 100 + 1;
+                        $rEnd = min($total, ($r + 1) * 100);
+                    ?>
+                        <button type="button"
+                            data-dep-range="<?= $r ?>"
+                            class="px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all <?= $r === 0 ? 'bg-primary text-bg border-primary' : 'bg-surface-container text-muted border-outline hover:border-primary hover:text-primary' ?>">
+                            <?= $rStart ?>–<?= $rEnd ?>
+                        </button>
+                    <?php endfor; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <!-- Scrollable Episode Grid -->
+        <div class="max-h-[65vh] overflow-y-auto pr-2">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+                <?php foreach ($episodes as $episode): ?>
+                    <?php
+                    $number = (int) $episode['number'];
+                    $title = $episode['title'] !== '' ? $episode['title'] : ('Episode ' . $number);
+                    $runtime = (int) ($episode['runtime'] ?? 0);
+                    $hiddenByRange = ($total > 100 && $number > 100) ? 'hidden' : '';
+                    ?>
+                    <a href="/watch/<?= (int) $state['anilist_id'] ?>?ep=<?= $number ?>"
+                        data-navigate
+                        data-dep-card
+                        data-dep-number="<?= $number ?>"
+                        data-dep-title="<?= htmlspecialchars(strtolower($title)) ?>"
+                        class="<?= $hiddenByRange ?> group block rounded-xl overflow-hidden border border-outline bg-surface-container hover:border-primary transition-colors">
                     <div class="relative aspect-video bg-surface-highest overflow-hidden">
                         <?php if (!empty($episode['image'])): ?>
                             <img src="<?= htmlspecialchars((string) $episode['image']) ?>"
@@ -173,19 +202,13 @@ function anime_episodes_render(array $state): void
                     </div>
                 </a>
             <?php endforeach; ?>
+            </div>
         </div>
 
         <div class="flex items-center justify-between gap-4 pt-2">
             <p class="text-xs text-muted font-bold uppercase tracking-widest">
-                Showing <?= $loaded ?> of <?= $total ?>
+                <?= $total ?> Episodes
             </p>
-            <?php if ($hasMore): ?>
-                <button type="button"
-                    onclick="triggerAction(this.closest('[data-component]'), 'load_more')"
-                    class="px-6 py-3 rounded-full bg-primary text-bg text-xs font-black uppercase tracking-widest hover:scale-[1.02] transition-transform">
-                    Load more episodes
-                </button>
-            <?php endif; ?>
         </div>
     </div>
     <?php
