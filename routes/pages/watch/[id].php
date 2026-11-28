@@ -10,9 +10,10 @@ push_script([
 ]);
 ?>
 
-<?= component_render('watch', [
+<?= component_render_lazy('watch', [
     'anime_id' => $id,
     'episode'  => $ep,
     'server'   => $_GET['server'] ?? null,
     'lang'     => $_GET['lang'] ?? 'sub',
+    'lazy'     => true,
 ]); ?>

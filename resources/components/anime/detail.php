@@ -10,9 +10,18 @@ load_files([
 function anime_detail_state(array $props = []): array
 {
     $id = (int) ($props['anime_id'] ?? 0);
+    $lazy = (bool) ($props['lazy'] ?? false);
+    if ($lazy) {
+        return [
+            'anime_id' => $id,
+            'lazy'     => true,
+            'anime'    => null,
+            'continue' => 1,
+        ];
+    }
+
     $anime = anilist_get_complete_details($id);
     $continue = 1;
-
     if ($anime && auth_check('user')) {
         $userId = (int) auth_user('user')['id'];
         $history = watch_get_history($userId, $id, 1);
@@ -21,9 +30,45 @@ function anime_detail_state(array $props = []): array
 
     return [
         'anime_id' => $id,
+        'lazy'     => false,
         'anime'    => $anime,
         'continue' => $continue,
     ];
+}
+
+function anime_detail_action_init(array &$state): void
+{
+    $id = (int) ($state['anime_id'] ?? 0);
+    $anime = anilist_get_complete_details($id);
+    $continue = 1;
+    if ($anime && auth_check('user')) {
+        $userId = (int) auth_user('user')['id'];
+        $history = watch_get_history($userId, $id, 1);
+        $continue = (int) ($history[0]['episode'] ?? 1);
+    }
+    $state['anime'] = $anime;
+    $state['continue'] = $continue;
+    $state['lazy'] = false;
+}
+
+function anime_detail_skeleton(array $state): void
+{
+    ?>
+    <div class="details-page pb-24">
+        <div class="skeleton-shimmer h-[500px] md:h-[650px] w-full"></div>
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="skeleton-shimmer h-8 w-48 rounded-xl"></div>
+                <div class="skeleton-shimmer h-4 w-full rounded"></div>
+                <div class="skeleton-shimmer h-4 w-5/6 rounded"></div>
+                <div class="skeleton-shimmer h-4 w-2/3 rounded"></div>
+            </div>
+            <div class="lg:col-span-4">
+                <div class="skeleton-shimmer h-72 w-full rounded-[2rem]"></div>
+            </div>
+        </div>
+    </div>
+    <?php
 }
 
 function anime_detail_render(array $state): void

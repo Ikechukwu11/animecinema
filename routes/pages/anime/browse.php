@@ -3,7 +3,6 @@ $layout = 'app';
 $seo = ['title' => 'Browse Anime - AnimeCinema'];
 $page_name = 'browse';
 
-$hasSearch = !empty($_GET['q']) || !empty($_GET['genre']) || !empty($_GET['year']) || !empty($_GET['format']) || ((int) ($_GET['page'] ?? 1) > 1);
 $props = [
     'q'      => $_GET['q'] ?? null,
     'genre'  => $_GET['genre'] ?? null,
@@ -11,10 +10,8 @@ $props = [
     'format' => $_GET['format'] ?? null,
     'sort'   => $_GET['sort'] ?? null,
     'page'   => (int) ($_GET['page'] ?? 1),
-    'lazy'   => $hasSearch,
+    'lazy'   => true,
 ];
 ?>
 
-<?= $hasSearch
-    ? component_render_lazy('browse', $props)
-    : component_render('browse', $props); ?>
+<?= component_render_lazy('browse', $props); ?>

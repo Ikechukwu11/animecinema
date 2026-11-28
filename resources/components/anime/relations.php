@@ -97,7 +97,8 @@ function anime_relations_state(array $props = []): array
 
     return ['results' => $results];
     */
-    return ['results' => $props['anime/relations']['edges']];
+    $edges = $props['relations']['edges'] ?? $props['relations'] ?? [];
+    return ['results' => is_array($edges) ? $edges : []];
 }
 
 /**

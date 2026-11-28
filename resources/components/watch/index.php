@@ -12,7 +12,55 @@ function watch_state(array $props = []): array
 {
     $id = (int) ($props['anime_id'] ?? 0);
     $ep = max(1, (int) ($props['episode'] ?? 1));
+    $lazy = (bool) ($props['lazy'] ?? false);
 
+    if ($lazy) {
+        return [
+            'lazy'     => true,
+            'found'    => false,
+            'anime_id' => $id,
+            'episode'  => $ep,
+            'server'   => $props['server'] ?? null,
+            'lang'     => $props['lang'] ?? 'sub',
+        ];
+    }
+
+    return watch_build_state($id, $ep, $props['server'] ?? null, (string) ($props['lang'] ?? 'sub'));
+}
+
+function watch_action_init(array &$state): void
+{
+    $loaded = watch_build_state(
+        (int) ($state['anime_id'] ?? 0),
+        max(1, (int) ($state['episode'] ?? 1)),
+        $state['server'] ?? null,
+        (string) ($state['lang'] ?? 'sub')
+    );
+    $state = array_merge($state, $loaded, ['lazy' => false]);
+}
+
+function watch_skeleton(array $state): void
+{
+    ?>
+    <div class="watch-page bg-bg min-h-screen pb-24">
+        <div class="max-w-[1520px] mx-auto px-4 lg:px-8 pt-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+                    <div class="skeleton-shimmer aspect-video w-full rounded-2xl"></div>
+                    <div class="skeleton-shimmer h-28 w-full rounded-2xl"></div>
+                    <div class="skeleton-shimmer h-32 w-full rounded-2xl"></div>
+                </div>
+                <div class="lg:col-span-4 xl:col-span-3">
+                    <div class="skeleton-shimmer h-[65vh] lg:h-[calc(100vh-5.5rem)] w-full rounded-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
+function watch_build_state(int $id, int $ep, ?string $rawServer, string $rawLang): array
+{
     $anime = anilist_get_complete_details($id);
     if (!$anime) {
         return ['found' => false, 'anime_id' => $id, 'episode' => $ep];
@@ -35,12 +83,12 @@ function watch_state(array $props = []): array
     $timestamp = $userId ? watch_get_episode_timestamp($userId, $id, $ep, $title, $cover) : 0;
 
     $enabledServers = stream_enabled_servers();
-    $server = strtolower(trim((string) ($props['server'] ?? stream_default_server())));
+    $server = strtolower(trim((string) ($rawServer ?? stream_default_server())));
     if (!isset($enabledServers[$server])) {
         $server = stream_default_server();
     }
 
-    $lang = stream_normalize_language(strtolower(trim((string) ($props['lang'] ?? 'sub'))), $server);
+    $lang = stream_normalize_language(strtolower(trim($rawLang)), $server);
     $servers = stream_build_all($id, $ep, $lang, $timestamp, ['title' => $title, 'autoplay' => true]);
     $src = $servers[$server]['url'] ?? stream_build_url($server, $id, $ep, $lang, $timestamp, ['title' => $title, 'autoplay' => true]);
 
