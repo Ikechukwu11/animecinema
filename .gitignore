@@ -1,3 +1,17 @@
+/.env
+.env
+/errors.log
+*.sqlite
+*.db
+database/*.sqlite
+database/db.sqlite
+storage/*
+public/storage/avatars/*
+*.zip
+errors.txt
+errors.txt
+native
+
 .env
 *.sqlite**
 *.log**
@@ -23,3 +37,17 @@ sync.log
 /public/storage/templates-2/
 /public/storage/templates - bkp/
 public/issues.txt
+/.env
+.env
+/errors.log
+*.sqlite
+*.db
+database/*.sqlite
+database/db.sqlite
+storage/*
+public/storage/avatars/*
+*.zip
+errors.txt
+errors.txt
+native/*
+android-bin/*

@@ -1,0 +1,13 @@
+{
+    "name": "browser",
+    "description": "Open URLs in system browser, in-app browser, or auth sessions",
+    "permissions": [],
+    "bridge": {
+        "kotlin_namespace": "com.nativephp.browser",
+        "functions": [
+            "Browser.Open",
+            "Browser.OpenInApp",
+            "Browser.OpenAuth"
+        ]
+    }
+}
