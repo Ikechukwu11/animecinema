@@ -14,6 +14,6 @@ push_script([
     'anime_id' => $id,
     'episode'  => $ep,
     'server'   => $_GET['server'] ?? null,
-    'lang'     => $_GET['lang'] ?? 'sub',
+    'lang'     => $_GET['lang'] ?? 'dub',
     'lazy'     => true,
 ]); ?>

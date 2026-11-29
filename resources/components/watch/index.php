@@ -21,11 +21,11 @@ function watch_state(array $props = []): array
             'anime_id' => $id,
             'episode'  => $ep,
             'server'   => $props['server'] ?? null,
-            'lang'     => $props['lang'] ?? 'sub',
+            'lang'     => $props['lang'] ?? 'dub',
         ];
     }
 
-    return watch_build_state($id, $ep, $props['server'] ?? null, (string) ($props['lang'] ?? 'sub'));
+    return watch_build_state($id, $ep, $props['server'] ?? null, (string) ($props['lang'] ?? 'dub'));
 }
 
 function watch_action_init(array &$state): void
@@ -34,7 +34,7 @@ function watch_action_init(array &$state): void
         (int) ($state['anime_id'] ?? 0),
         max(1, (int) ($state['episode'] ?? 1)),
         $state['server'] ?? null,
-        (string) ($state['lang'] ?? 'sub')
+        (string) ($state['lang'] ?? 'dub')
     );
     $state = array_merge($state, $loaded, ['lazy' => false]);
 }
@@ -89,8 +89,14 @@ function watch_build_state(int $id, int $ep, ?string $rawServer, string $rawLang
     }
 
     $lang = stream_normalize_language(strtolower(trim($rawLang)), $server);
-    $servers = stream_build_all($id, $ep, $lang, $timestamp, ['title' => $title, 'autoplay' => true]);
-    $src = $servers[$server]['url'] ?? stream_build_url($server, $id, $ep, $lang, $timestamp, ['title' => $title, 'autoplay' => true]);
+    $streamOpts = [
+        'title' => $title,
+        'autoplay' => true,
+        'hasPrev' => $ep > 1,
+        'hasNext' => $ep < $totalEpisodes,
+    ];
+    $servers = stream_build_all($id, $ep, $lang, $timestamp, $streamOpts);
+    $src = $servers[$server]['url'] ?? stream_build_url($server, $id, $ep, $lang, $timestamp, $streamOpts);
 
     $availableLanguages = [];
     foreach ($enabledServers as $enabledServer) {

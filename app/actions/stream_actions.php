@@ -19,6 +19,12 @@ declare(strict_types=1);
 function stream_server_catalog(): array
 {
     return [
+        'aniembed' => [
+            'label' => 'AniEmbed',
+            'languages' => ['dub', 'sub'],
+            'supports_start' => true,
+            'docs' => 'https://aniembed.se/',
+        ],
         'animeembed' => [
             'label' => 'AnimeEmbed',
             'languages' => ['sub', 'dub'],
@@ -76,7 +82,7 @@ function stream_enabled_servers(): array
 function stream_default_server(): string
 {
     $enabled = stream_enabled_servers();
-    $configured = strtolower(trim((string) env('VID_PLAYER', 'animeembed')));
+    $configured = strtolower(trim((string) env('VID_PLAYER', 'aniembed')));
 
     return isset($enabled[$configured]) ? $configured : (string) array_key_first($enabled);
 }
@@ -88,21 +94,21 @@ function stream_normalize_language(string $lang, string $server): string
 {
     $lang = strtolower(trim($lang));
     $catalog = stream_server_catalog();
-    $allowed = $catalog[$server]['languages'] ?? ['sub', 'dub'];
+    $allowed = $catalog[$server]['languages'] ?? ['dub', 'sub'];
 
-    return in_array($lang, $allowed, true) ? $lang : 'sub';
+    return in_array($lang, $allowed, true) ? $lang : 'dub';
 }
 
 /**
  * Build a single iframe URL.
  *
- * @param array{title?: string, autoplay?: bool} $options
+ * @param array{title?: string, autoplay?: bool, hasPrev?: bool, hasNext?: bool} $options
  */
 function stream_build_url(
     string $server,
     int $anilistId,
     int $episode,
-    string $lang = 'sub',
+    string $lang = 'dub',
     int $start = 0,
     array $options = []
 ): ?string {
@@ -116,6 +122,19 @@ function stream_build_url(
     $autoplay = !empty($options['autoplay']);
 
     switch ($server) {
+        case 'aniembed':
+            $query = [
+                'lang' => $lang,
+                'autoplay' => $autoplay ? 1 : 0,
+                'hasPrev' => !empty($options['hasPrev']) ? 1 : 0,
+                'hasNext' => !empty($options['hasNext']) ? 1 : 0,
+            ];
+            if ($start > 0) {
+                $query['t'] = $start;
+            }
+            return 'https://aniembed.se/e/' . $anilistId . '/' . $episode
+                . '?' . http_build_query($query);
+
         case 'animeembed':
             $query = [
                 'track' => $lang,
@@ -176,7 +195,7 @@ function stream_build_url(
 function stream_build_all(
     int $anilistId,
     int $episode,
-    string $lang = 'sub',
+    string $lang = 'dub',
     int $start = 0,
     array $options = []
 ): array {
