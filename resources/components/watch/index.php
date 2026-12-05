@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 load_files([
@@ -41,7 +42,7 @@ function watch_action_init(array &$state): void
 
 function watch_skeleton(array $state): void
 {
-    ?>
+?>
     <div class="watch-page bg-bg min-h-screen pb-24">
         <div class="max-w-[1520px] mx-auto px-4 lg:px-8 pt-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -56,7 +57,7 @@ function watch_skeleton(array $state): void
             </div>
         </div>
     </div>
-    <?php
+<?php
 }
 
 function watch_build_state(int $id, int $ep, ?string $rawServer, string $rawLang): array
@@ -146,50 +147,14 @@ function watch_render(array $state): void
     $src = (string) $state['src'];
     $availableLanguages = $state['languages'];
     $watchSuffix = '&server=' . urlencode($server) . '&lang=' . urlencode($lang);
-    ?>
+?>
     <div id="watch-workspace" class="watch-page bg-bg min-h-screen pb-24" data-anime-id="<?= $id ?>"
         data-episode="<?= $ep ?>" data-total-episodes="<?= $totalEpisodes ?>"
         data-anime-title="<?= htmlspecialchars($title) ?>" data-anime-cover="<?= htmlspecialchars($cover) ?>"
         data-server="<?= htmlspecialchars($server) ?>" data-lang="<?= htmlspecialchars($lang) ?>"
         data-is-auth="<?= !empty($state['is_auth']) ? '1' : '0' ?>">
 
-        <style>
-            .stream-server-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.35rem;
-                padding: 0.42rem 0.85rem;
-                border-radius: 9999px;
-                border: 1px solid rgb(var(--theme-outline-rgb, 44 48 64));
-                background: rgb(var(--theme-surface-high-rgb, 30 33 44) / 0.5);
-                color: rgb(var(--theme-on-surface-rgb, 244 244 245));
-                font-size: 0.68rem;
-                font-weight: 800;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                transition: all 0.2s ease;
-                cursor: pointer;
-            }
-
-            .stream-server-btn:hover {
-                border-color: var(--ac-primary, #cc97ff);
-                color: var(--ac-primary, #cc97ff);
-            }
-
-            .stream-server-btn.is-active {
-                background: var(--ac-primary, #cc97ff);
-                border-color: var(--ac-primary, #cc97ff);
-                color: #0f172a;
-            }
-
-            #watch-workspace.is-theater .watch-grid {
-                grid-template-columns: 1fr;
-            }
-
-            #watch-workspace.is-theater #watch-player-container {
-                height: 82vh;
-            }
-        </style>
+        <?php require __DIR__ . '/style.php'; ?>
 
         <div class="max-w-[1520px] mx-auto px-4 lg:px-8 pt-4">
             <div class="watch-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -198,10 +163,13 @@ function watch_render(array $state): void
                 <div class="lg:col-span-8 xl:col-span-9 space-y-5">
                     <section id="watch-player-container"
                         class="relative w-full aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden border border-outline">
-                        <iframe id="anime-player" src="<?= htmlspecialchars($src) ?>"
-                            class="absolute inset-0 w-full h-full border-none" allowfullscreen
-                            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                            referrerpolicy="no-referrer"></iframe>
+                        <!-- <iframe id="anime-player" src="<?= htmlspecialchars($src) ?>"
+                            class="absolute inset-0 w-full h-full border-none"
+                            width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen
+                            referrerpolicy="no-referrer"></iframe> -->
+                        <!--allow="autoplay; fullscreen; picture-in-picture"-->
+                        <iframe id="anime-player" src="<?= htmlspecialchars($src) ?>" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen referrerpolicy="no-referrer"></iframe>
+
                     </section>
 
                     <!-- Transport & Controls Bar -->
@@ -277,6 +245,16 @@ function watch_render(array $state): void
                         </div>
                     </div>
 
+                    <!-- Keyboard Shortcuts Bar -->
+                    <div class="watch-shortcuts-bar" aria-label="Keyboard shortcuts">
+                        <span class="shortcut-hint"><span class="shortcut-key">Space</span> / <span class="shortcut-key">K</span> Play &amp; Pause</span>
+                        <span class="shortcut-hint"><span class="shortcut-key">J</span> / <span class="shortcut-key">L</span> Seek &plusmn;10s</span>
+                        <span class="shortcut-hint"><span class="shortcut-key">[</span> / <span class="shortcut-key">]</span> Prev / Next Ep</span>
+                        <span class="shortcut-hint"><span class="shortcut-key">F</span> / <span class="shortcut-key">Esc</span> Fullscreen / Normal</span>
+                        <span class="shortcut-hint"><span class="shortcut-key">T</span> Theater</span>
+                        <span class="shortcut-hint"><span class="shortcut-key">R</span> Reload</span>
+                    </div>
+
                     <!-- Episode Metadata -->
                     <div class="rounded-2xl border border-outline bg-surface-container p-6 space-y-2">
                         <div class="flex items-center justify-between gap-2">
@@ -291,7 +269,7 @@ function watch_render(array $state): void
                             ]); ?>
                         </div>
                         <h1 class="text-2xl md:text-3xl font-headline font-black tracking-tight">
-                            <?= htmlspecialchars($title) ?>    <?= $episodeTitle !== '' ? ' — ' . htmlspecialchars($episodeTitle) : '' ?>
+                            <?= htmlspecialchars($title) ?> <?= $episodeTitle !== '' ? ' — ' . htmlspecialchars($episodeTitle) : '' ?>
                         </h1>
                         <?php if ($episodeOverview !== ''): ?>
                             <p class="text-sm text-muted leading-relaxed"><?= htmlspecialchars($episodeOverview) ?></p>
@@ -318,7 +296,7 @@ function watch_render(array $state): void
                             $epMeta = $episodesMap[$i] ?? null;
                             $epName = trim((string) ($epMeta['title'] ?? ''));
                             $isCurrent = ($i === $ep);
-                            ?>
+                        ?>
                             <a href="/watch/<?= $id ?>?ep=<?= $i ?><?= $watchSuffix ?>" data-navigate data-ep-card
                                 data-ep-number="<?= $i ?>" data-ep-title="<?= htmlspecialchars($epName) ?>"
                                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-all <?= $isCurrent ? 'bg-primary/20 border-primary text-primary font-bold' : 'bg-surface-highest/40 border-transparent hover:border-outline text-main' ?>">
@@ -336,6 +314,5 @@ function watch_render(array $state): void
             </div>
         </div>
     </div>
-    <?php
+<?php
 }
-
